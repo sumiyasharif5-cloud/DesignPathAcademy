@@ -1,0 +1,3582 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" data-theme="warm-sand">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#b86b35" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="DesignPath 60" />
+  <meta name="description" content="DesignPath Academy — 60 Days Interior Design Studio in 7 languages with 60 lessons, 2D CAD & 3D planner, Pomodoro timer, 8 themes, and AI mentor." />
+  <title>DesignPath Academy — 60 Days Interior Design Studio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       8 SELECTABLE STUDIO THEMES
+       ========================================================================== */
+    :root,
+    [data-theme="warm-sand"] {
+      --bg-app: #f6f2ec;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #ede6dc;
+      --bg-elevated: #faf7f2;
+      --text-main: #1f1a16;
+      --text-muted: #5c5248;
+      --text-subtle: #82766a;
+      --border-subtle: #e2d9cd;
+      --border-strong: #cfc2b2;
+      --accent: #b86b35;
+      --accent-hover: #9a5424;
+      --accent-soft: rgba(184, 107, 53, 0.13);
+      --accent-text: #ffffff;
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.12);
+    }
+
+    [data-theme="nordic-snow"] {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #e2e8f0;
+      --bg-elevated: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border-subtle: #cbd5e1;
+      --border-strong: #94a3b8;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-text: #ffffff;
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.12);
+    }
+
+    [data-theme="rose-quartz"] {
+      --bg-app: #fdf2f4;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #fae1e7;
+      --bg-elevated: #fff7f9;
+      --text-main: #2d151c;
+      --text-muted: #6b3d4a;
+      --text-subtle: #96606f;
+      --border-subtle: #f3cdd6;
+      --border-strong: #e3aebc;
+      --accent: #be185d;
+      --accent-hover: #9d174d;
+      --accent-soft: rgba(190, 24, 93, 0.12);
+      --accent-text: #ffffff;
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.12);
+    }
+
+    [data-theme="violet-dark"] {
+      --bg-app: #120f1d;
+      --bg-surface: #1b172b;
+      --bg-surface-alt: #26203b;
+      --bg-elevated: #201b32;
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --text-subtle: #8b7ec8;
+      --border-subtle: #31294d;
+      --border-strong: #463b6b;
+      --accent: #8b5cf6;
+      --accent-hover: #a78bfa;
+      --accent-soft: rgba(139, 92, 246, 0.18);
+      --accent-text: #ffffff;
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+    }
+
+    [data-theme="midnight-blue"] {
+      --bg-app: #0b1120;
+      --bg-surface: #131c31;
+      --bg-surface-alt: #1c2947;
+      --bg-elevated: #17223b;
+      --text-main: #f1f5f9;
+      --text-muted: #93c5fd;
+      --text-subtle: #6482b5;
+      --border-subtle: #233357;
+      --border-strong: #344b7d;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-text: #081221;
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+    }
+
+    [data-theme="emerald-forest"] {
+      --bg-app: #0b1612;
+      --bg-surface: #12231d;
+      --bg-surface-alt: #1a332a;
+      --bg-elevated: #162b23;
+      --text-main: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --text-subtle: #6ba68e;
+      --border-subtle: #224236;
+      --border-strong: #315e4d;
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.17);
+      --accent-text: #061710;
+      --success: #6ee7b7;
+      --success-soft: rgba(110, 231, 183, 0.15);
+    }
+
+    [data-theme="mocha-espresso"] {
+      --bg-app: #17120f;
+      --bg-surface: #231b16;
+      --bg-surface-alt: #30251e;
+      --bg-elevated: #29201a;
+      --text-main: #faf5f0;
+      --text-muted: #d6c3b3;
+      --text-subtle: #9e8877;
+      --border-subtle: #3d3027;
+      --border-strong: #544236;
+      --accent: #d9825b;
+      --accent-hover: #e89774;
+      --accent-soft: rgba(217, 130, 91, 0.17);
+      --accent-text: #18100c;
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+    }
+
+    [data-theme="cyberpunk-neon"] {
+      --bg-app: #090910;
+      --bg-surface: #12121f;
+      --bg-surface-alt: #1b1b2e;
+      --bg-elevated: #161626;
+      --text-main: #f8fafc;
+      --text-muted: #f472b6;
+      --text-subtle: #818cf8;
+      --border-subtle: #2a2a47;
+      --border-strong: #3f3f69;
+      --accent: #ec4899;
+      --accent-hover: #f472b6;
+      --accent-soft: rgba(236, 72, 153, 0.18);
+      --accent-text: #ffffff;
+      --success: #22d3ee;
+      --success-soft: rgba(34, 211, 238, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: 'Inter', 'Cairo', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    textarea, input, [contenteditable="true"] {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+    }
+
+    .studio-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .studio-subcard {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.875rem;
+    }
+
+    .studio-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.875rem;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-radius: 0.75rem;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+    .btn-accent:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-surface-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-elevated);
+    }
+
+    #planner-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      border-radius: 0.75rem;
+    }
+    #planner-canvas:active {
+      cursor: grabbing;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =======================================================================
+       1. TOP STICKY HEADER (BRAND, LIVE PROGRESS PILL, 7-LANGUAGE DROPDOWN)
+       ======================================================================= -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[var(--bg-surface)]/95 border-b border-[var(--border-subtle)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl btn-accent flex items-center justify-center font-bold text-base shrink-0 shadow-xs">
+          DP
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="ui-brand-title" class="text-sm sm:text-base font-bold tracking-tight truncate">
+              DesignPath Academy
+            </h1>
+            <span id="ui-brand-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              60 Days Studio
+            </span>
+          </div>
+          <p id="ui-brand-subtitle" class="text-xs text-[var(--text-muted)] truncate">
+            60 Days Interior Design Studio
+          </p>
+        </div>
+      </div>
+
+      <!-- Progress Pill & 7-Language Selector -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)] text-xs">
+          <span id="ui-progress-label" class="hidden sm:inline text-[var(--text-muted)]">Прогресс:</span>
+          <span id="ui-progress-pill" class="font-bold text-[var(--accent)]">0 / 60</span>
+        </div>
+
+        <label for="lang-selector" class="sr-only">Language</label>
+        <select
+          id="lang-selector"
+          aria-label="Language"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--bg-surface-alt)] text-[var(--text-main)] border border-[var(--border-strong)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] cursor-pointer"
+        >
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="tg">🇹🇯 Тоҷикӣ</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 4 Navigation Tabs -->
+    <nav aria-label="Main Tabs" class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 flex items-center gap-2 overflow-x-auto">
+      <button type="button" data-tab="curriculum" id="tab-btn-curriculum" class="nav-tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap btn-accent cursor-pointer">
+        Программа (60 уроков)
+      </button>
+      <button type="button" data-tab="topics" id="tab-btn-topics" class="nav-tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap btn-ghost cursor-pointer">
+        Темы и 4 этапа
+      </button>
+      <button type="button" data-tab="planner" id="tab-btn-planner" class="nav-tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap btn-ghost cursor-pointer">
+        2D / 3D Планировщик
+      </button>
+      <button type="button" data-tab="studio" id="tab-btn-studio" class="nav-tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap btn-ghost cursor-pointer">
+        Студия и ИИ-наставник
+      </button>
+    </nav>
+  </header>
+
+  <!-- =======================================================================
+       MAIN APPLICATION VIEWS
+       ======================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- =====================================================================
+         TAB 1: CURRICULUM (8 MODULES, 60 LESSONS)
+         ===================================================================== -->
+    <section id="panel-curriculum" class="space-y-5">
+      <div class="studio-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <h2 id="ui-curr-title" class="text-lg sm:text-xl font-bold">8 модулей · 60 уроков</h2>
+          <p id="ui-curr-subtitle" class="text-xs sm:text-sm text-[var(--text-muted)]">
+            От брифинга заказчика и обмеров до рабочих чертежей, сметы и защиты дипломного проекта.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input
+            type="search"
+            id="curr-search-input"
+            placeholder="Поиск по урокам..."
+            class="px-3.5 py-2 rounded-xl text-sm bg-[var(--bg-surface-alt)] text-[var(--text-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-[var(--accent)]"
+          />
+          <select
+            id="curr-module-select"
+            class="px-3.5 py-2 rounded-xl text-sm bg-[var(--bg-surface-alt)] text-[var(--text-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-[var(--accent)] cursor-pointer"
+          ></select>
+          <button
+            type="button"
+            id="curr-status-filter-btn"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-ghost cursor-pointer whitespace-nowrap"
+          >
+            Только непройденные
+          </button>
+        </div>
+      </div>
+
+      <div id="curriculum-modules-list" class="space-y-5"></div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: CORE TOPICS (7) & 4 LEARNING STAGES
+         ===================================================================== -->
+    <section id="panel-topics" class="hidden space-y-6">
+      <div class="studio-card p-4 sm:p-5">
+        <h2 id="ui-topics-heading" class="text-lg sm:text-xl font-bold">7 ключевых тем и 4 этапа обучения</h2>
+        <p id="ui-topics-subheading" class="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+          Последовательная система освоения профессии дизайнера интерьеров с нуля до практики.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h3 id="ui-stages-section-title" class="text-base sm:text-lg font-bold">4 последовательных этапа</h3>
+        <div id="stages-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 id="ui-disciplines-section-title" class="text-base sm:text-lg font-bold">7 базовых дисциплин дизайнера</h3>
+        <div id="disciplines-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: 2D CAD & 3D REALISTIC INTERIOR PLANNER
+         ===================================================================== -->
+    <section id="panel-planner" class="hidden space-y-4">
+      <div class="studio-card p-4 sm:p-5 space-y-4">
+        <!-- Top Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 id="ui-planner-title" class="text-lg sm:text-xl font-bold">2D CAD и 3D реалистичный планировщик интерьера</h2>
+            <p id="ui-planner-subtitle" class="text-xs sm:text-sm text-[var(--text-muted)]">
+              Комната 5.20м × 4.00м · сетка 0.5м/1м · окно с лучом солнца · дверь с дугой открывания · орбита 3D и зум.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-mode-2d" class="px-3.5 py-2 text-xs font-semibold btn-accent cursor-pointer">
+              2D CAD Чертёж
+            </button>
+            <button type="button" id="btn-mode-3d" class="px-3.5 py-2 text-xs font-semibold btn-ghost cursor-pointer">
+              3D Объём
+            </button>
+            <button type="button" id="btn-snap-toggle" class="px-3.5 py-2 text-xs font-semibold btn-accent cursor-pointer">
+              Привязка: ВКЛ
+            </button>
+            <button type="button" id="btn-zoom-in" class="px-3 py-2 text-xs font-semibold btn-ghost cursor-pointer">+</button>
+            <button type="button" id="btn-zoom-out" class="px-3 py-2 text-xs font-semibold btn-ghost cursor-pointer">-</button>
+            <button type="button" id="btn-zoom-reset" class="px-3 py-2 text-xs font-semibold btn-ghost cursor-pointer">100%</button>
+          </div>
+        </div>
+
+        <!-- Controls Row: Selection + Floor Materials + Wall Colors -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-2 border-t border-[var(--border-subtle)]">
+          <!-- Selected Object Readout & Actions -->
+          <div class="studio-subcard p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span id="ui-selected-label" class="text-[var(--text-muted)]">Выбрано:</span>
+              <span id="ui-selected-readout" class="font-bold text-[var(--accent)] truncate">Нет</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" id="btn-rotate-45" class="px-2.5 py-1.5 text-xs font-semibold btn-ghost cursor-pointer">↻ 45°</button>
+              <button type="button" id="btn-duplicate" class="px-2.5 py-1.5 text-xs font-semibold btn-ghost cursor-pointer">Дубль</button>
+              <button type="button" id="btn-delete" class="px-2.5 py-1.5 text-xs font-semibold btn-ghost cursor-pointer">Удалить</button>
+              <button type="button" id="btn-clear-room" class="px-2.5 py-1.5 text-xs font-semibold btn-ghost cursor-pointer">Очистить</button>
+              <button type="button" id="btn-export-png" class="px-2.5 py-1.5 text-xs font-semibold btn-accent cursor-pointer">PNG</button>
+            </div>
+          </div>
+
+          <!-- 4 Floor Materials -->
+          <div class="studio-subcard p-3 space-y-2">
+            <div id="ui-floor-label" class="text-xs font-semibold text-[var(--text-muted)]">Материал пола</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" id="floor-material-btns">
+              <button type="button" data-floor="oak" class="floor-mat-btn px-2 py-1.5 text-xs font-semibold btn-accent cursor-pointer">Светлый дуб</button>
+              <button type="button" data-floor="walnut" class="floor-mat-btn px-2 py-1.5 text-xs font-semibold btn-ghost cursor-pointer">Тёмный орех</button>
+              <button type="button" data-floor="marble" class="floor-mat-btn px-2 py-1.5 text-xs font-semibold btn-ghost cursor-pointer">Мрамор</button>
+              <button type="button" data-floor="terrazzo" class="floor-mat-btn px-2 py-1.5 text-xs font-semibold btn-ghost cursor-pointer">Терраццо</button>
+            </div>
+          </div>
+
+          <!-- 4 Wall Colors -->
+          <div class="studio-subcard p-3 space-y-2">
+            <div id="ui-wall-label" class="text-xs font-semibold text-[var(--text-muted)]">Отделка стен</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" id="wall-color-btns">
+              <button type="button" data-wall="plaster" class="wall-col-btn px-2 py-1.5 text-xs font-semibold btn-accent cursor-pointer flex items-center justify-center gap-1.5">
+                <span class="w-3 h-3 rounded-full border border-black/20 shrink-0" style="background:#f3ede2"></span>
+                <span class="truncate">Штукатурка</span>
+              </button>
+              <button type="button" data-wall="sage" class="wall-col-btn px-2 py-1.5 text-xs font-semibold btn-ghost cursor-pointer flex items-center justify-center gap-1.5">
+                <span class="w-3 h-3 rounded-full border border-black/20 shrink-0" style="background:#c9d8cd"></span>
+                <span class="truncate">Шалфей</span>
+              </button>
+              <button type="button" data-wall="slate" class="wall-col-btn px-2 py-1.5 text-xs font-semibold btn-ghost cursor-pointer flex items-center justify-center gap-1.5">
+                <span class="w-3 h-3 rounded-full border border-black/20 shrink-0" style="background:#b9c9d9"></span>
+                <span class="truncate">Сланец</span>
+              </button>
+              <button type="button" data-wall="terracotta" class="wall-col-btn px-2 py-1.5 text-xs font-semibold btn-ghost cursor-pointer flex items-center justify-center gap-1.5">
+                <span class="w-3 h-3 rounded-full border border-black/20 shrink-0" style="background:#dfb49f"></span>
+                <span class="truncate">Терракота</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12 Furniture Catalog -->
+        <div class="space-y-2">
+          <div id="ui-catalog-label" class="text-xs font-semibold text-[var(--text-muted)]">
+            Каталог мебели (12 предметов — нажмите, чтобы добавить на план)
+          </div>
+          <div id="furniture-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2"></div>
+        </div>
+
+        <!-- Responsive Planner Canvas -->
+        <div class="relative w-full h-[460px] sm:h-[560px] rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface-alt)]">
+          <canvas id="planner-canvas"></canvas>
+          <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--bg-surface)]/90 border border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
+            <span id="ui-canvas-tip-left">Перетаскивайте мебель · Тяните фон для обзора 3D / панорамы</span>
+            <span id="ui-canvas-tip-right">5.20м × 4.00м (20.8 м²)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: STUDY STUDIO (POMODORO, 8 THEMES, NOTES, AI MENTOR)
+         ===================================================================== -->
+    <section id="panel-studio" class="hidden space-y-6">
+      <!-- Top Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="studio-card p-4">
+          <div id="ui-stat-lessons" class="text-xs text-[var(--text-muted)]">Пройдено уроков</div>
+          <div id="val-stat-lessons" class="text-2xl font-bold text-[var(--accent)] mt-1">0 / 60</div>
+        </div>
+        <div class="studio-card p-4">
+          <div id="ui-stat-sessions" class="text-xs text-[var(--text-muted)]">Сессии Pomodoro</div>
+          <div id="val-stat-sessions" class="text-2xl font-bold mt-1">0</div>
+        </div>
+        <div class="studio-card p-4">
+          <div id="ui-stat-minutes" class="text-xs text-[var(--text-muted)]">Минуты обучения</div>
+          <div id="val-stat-minutes" class="text-2xl font-bold mt-1">0 мин</div>
+        </div>
+        <div class="studio-card p-4">
+          <div id="ui-stat-theme" class="text-xs text-[var(--text-muted)]">Активная тема</div>
+          <div id="val-stat-theme" class="text-base font-bold mt-1 truncate">Warm Sand Light</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Pomodoro + 8 Themes -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Pomodoro Timer -->
+          <div class="studio-card p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="ui-pomo-heading" class="text-base sm:text-lg font-bold">Таймер фокуса Pomodoro</h3>
+              <span id="ui-pomo-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                25:00
+              </span>
+            </div>
+
+            <div class="py-5 px-4 rounded-2xl bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)] text-center">
+              <div id="pomo-display" class="text-4xl sm:text-5xl font-bold tracking-wider tabular-nums">
+                25:00
+              </div>
+              <p id="ui-pomo-desc" class="text-xs text-[var(--text-muted)] mt-2">
+                25 минут глубокой работы над чертежами, светотехникой и планировкой.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button type="button" id="pomo-btn-start" class="px-4 py-2.5 text-xs sm:text-sm font-semibold btn-accent cursor-pointer">
+                Старт
+              </button>
+              <button type="button" id="pomo-btn-pause" class="px-4 py-2.5 text-xs sm:text-sm font-semibold btn-ghost cursor-pointer">
+                Пауза
+              </button>
+              <button type="button" id="pomo-btn-reset" class="px-4 py-2.5 text-xs sm:text-sm font-semibold btn-ghost cursor-pointer">
+                Сброс
+              </button>
+            </div>
+          </div>
+
+          <!-- 8 Color Themes -->
+          <div class="studio-card p-5 space-y-3">
+            <h3 id="ui-themes-heading" class="text-base sm:text-lg font-bold">8 тем оформления</h3>
+            <p id="ui-themes-subheading" class="text-xs text-[var(--text-muted)]">
+              Выберите комфортную палитру для дневной или вечерней работы.
+            </p>
+            <div id="themes-selector-grid" class="grid grid-cols-2 gap-2.5 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Right: Personal Notes + Offline AI Design Mentor -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Persistent Personal Notes -->
+          <div class="studio-card p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="ui-notes-heading" class="text-base sm:text-lg font-bold">Личный блокнот дизайнера</h3>
+              <span id="ui-notes-saved" class="text-xs font-medium text-[var(--success)]">Сохранено</span>
+            </div>
+            <textarea
+              id="notes-scratchpad"
+              rows="5"
+              placeholder="Записывайте замеры комнат, ответы по брифу, формулы расчёта света и заметки к урокам..."
+              class="w-full p-3.5 rounded-xl text-sm bg-[var(--bg-surface-alt)] text-[var(--text-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-[var(--accent)] resize-y"
+            ></textarea>
+            <div class="flex items-center justify-between">
+              <button type="button" id="notes-btn-clear" class="px-3.5 py-2 text-xs font-semibold btn-ghost cursor-pointer">
+                Очистить
+              </button>
+              <span id="notes-char-count" class="text-xs text-[var(--text-subtle)]">0</span>
+            </div>
+          </div>
+
+          <!-- Offline AI Design Mentor -->
+          <div class="studio-card p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 id="ui-mentor-heading" class="text-base sm:text-lg font-bold">Офлайн ИИ-наставник</h3>
+                <p id="ui-mentor-subheading" class="text-xs text-[var(--text-muted)]">
+                  Ответы по эргономике, свету (лм, лк, K, CRI), правилу 60/30/10 и этапам ремонта на выбранном языке.
+                </p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
+                AI
+              </span>
+            </div>
+
+            <div id="mentor-quick-chips" class="flex flex-wrap gap-1.5"></div>
+
+            <div id="mentor-chat-log" class="h-60 overflow-y-auto p-3.5 rounded-xl bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)] space-y-2.5"></div>
+
+            <form id="mentor-chat-form" class="flex items-center gap-2">
+              <input
+                type="text"
+                id="mentor-chat-input"
+                placeholder="Спросите про эргономику, люксы, Кельвины, CRI, 60/30/10 или этапы ремонта..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl text-sm bg-[var(--bg-surface-alt)] text-[var(--text-main)] border border-[var(--border-subtle)] focus:outline-none focus:border-[var(--accent)]"
+              />
+              <button type="submit" id="mentor-chat-send" class="px-4 py-2.5 text-xs sm:text-sm font-semibold btn-accent cursor-pointer shrink-0">
+                Отправить
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       LESSON DETAIL MODAL
+       ======================================================================= -->
+  <div
+    id="lesson-detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title-text"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs"
+  >
+    <div class="studio-card w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-3.5">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modal-day-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+              День 1
+            </span>
+            <span id="modal-duration-pill" class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--bg-surface-alt)] text-[var(--text-muted)]">
+              45 мин
+            </span>
+            <span id="modal-module-label" class="text-xs text-[var(--text-muted)]">
+              Модуль 1
+            </span>
+          </div>
+          <h2 id="modal-title-text" class="text-lg sm:text-xl font-bold leading-snug"></h2>
+        </div>
+
+        <button
+          type="button"
+          id="modal-btn-close"
+          aria-label="Close"
+          class="w-9 h-9 rounded-xl btn-ghost flex items-center justify-center text-base font-bold cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="studio-subcard p-4 space-y-1.5">
+        <h3 id="modal-lbl-theory" class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+          Теория и стандарты
+        </h3>
+        <p id="modal-body-theory" class="text-sm leading-relaxed"></p>
+      </div>
+
+      <div class="studio-elevated p-4 space-y-1.5">
+        <h3 id="modal-lbl-example" class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          Практический пример
+        </h3>
+        <p id="modal-body-example" class="text-sm leading-relaxed"></p>
+      </div>
+
+      <div class="studio-subcard p-4 space-y-1.5">
+        <h3 id="modal-lbl-homework" class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+          Домашнее задание
+        </h3>
+        <p id="modal-body-homework" class="text-sm leading-relaxed"></p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]">
+        <button type="button" id="modal-btn-toggle-done" class="px-4 py-2.5 text-sm font-semibold btn-accent cursor-pointer">
+          Отметить пройденным
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="modal-btn-prev" class="px-3.5 py-2 text-xs sm:text-sm font-semibold btn-ghost cursor-pointer">
+            ← Назад
+          </button>
+          <button type="button" id="modal-btn-next" class="px-3.5 py-2 text-xs sm:text-sm font-semibold btn-ghost cursor-pointer">
+            Далее →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification -->
+  <div
+    id="studio-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl shadow-lg bg-[var(--bg-surface)] text-[var(--text-main)] border border-[var(--accent)] text-xs sm:text-sm font-semibold"
+  ></div>
+
+  <script>
+    /* ========================================================================
+       1. INLINE PWA MANIFEST (STANDALONE MODE, ZERO EXTERNAL OVERLAYS)
+       ======================================================================== */
+    (function injectInlineManifest() {
+      try {
+        const manifest = {
+          name: "DesignPath Academy — 60 Days Interior Design Studio",
+          short_name: "DesignPath 60",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#f6f2ec",
+          theme_color: "#b86b35",
+          description: "60-day interior design academy in 7 languages with 2D CAD & 3D planner and study studio.",
+          icons: [
+            {
+              src: "https://placehold.co/192x192/b86b35/ffffff?text=DP",
+              sizes: "192x192",
+              type: "image/png"
+            },
+            {
+              src: "https://placehold.co/512x512/b86b35/ffffff?text=DP",
+              sizes: "512x512",
+              type: "image/png"
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {
+        console.warn("Manifest skipped:", e);
+      }
+    })();
+
+    /* ========================================================================
+       2. COMPLETE 7-LANGUAGE DICTIONARY (RU, EN, ZH, ES, AR [RTL], FR, TG)
+       ======================================================================== */
+    const LANGS = ["ru", "en", "zh", "es", "ar", "fr", "tg"];
+
+    const I18N = {
+      ru: {
+        brandTitle: "DesignPath Academy",
+        brandBadge: "60 Days Studio",
+        brandSubtitle: "60 Days Interior Design Studio — от брифа до диплома",
+        progressLabel: "Прогресс:",
+        tabCurriculum: "Программа (60 уроков)",
+        tabTopics: "Темы и 4 этапа",
+        tabPlanner: "2D / 3D Планировщик",
+        tabStudio: "Студия и ИИ-наставник",
+        currTitle: "8 модулей · 60 уроков",
+        currSubtitle: "Полная программа обучения дизайну интерьеров: эргономика, свет, материалы, инженерия, BIM/CAD, 3D и диплом.",
+        searchPlaceholder: "Поиск по урокам, нормам и темам...",
+        allModules: "Все модули (1–8)",
+        filterUncompleted: "Только непройденные",
+        filterAll: "Показать все",
+        dayLabel: "День",
+        moduleLabel: "Модуль",
+        durationSuffix: "мин",
+        doneBadge: "Пройден",
+        todoBadge: "В плане",
+        openBtn: "Открыть урок",
+        topicsHeading: "7 ключевых тем и 4 этапа обучения",
+        topicsSubheading: "Последовательная дорожная карта от логики пространства и норм до рабочей документации и портфолио.",
+        stagesSectionTitle: "4 последовательных этапа обучения",
+        disciplinesSectionTitle: "7 ключевых дисциплин дизайнера",
+        plannerTitle: "2D CAD и 3D реалистичный планировщик интерьера",
+        plannerSubtitle: "Комната 5.20м × 4.00м · сетка 0.5м/1м · окно с лучом солнца · дверь с дугой открывания · орбита 3D и зум.",
+        mode2d: "2D CAD Чертёж",
+        mode3d: "3D Объём",
+        snapOn: "Привязка: ВКЛ",
+        snapOff: "Привязка: ВЫКЛ",
+        selectedLabel: "Выбрано:",
+        noneSelected: "Нет",
+        rotate45: "↻ 45°",
+        duplicateBtn: "Дубль",
+        deleteBtn: "Удалить",
+        clearBtn: "Очистить",
+        exportPng: "PNG",
+        floorLabel: "Материал пола",
+        wallLabel: "Отделка стен",
+        floors: { oak: "Светлый дуб", walnut: "Тёмный орех", marble: "Мрамор", terrazzo: "Терраццо" },
+        walls: { plaster: "Штукатурка", sage: "Шалфей", slate: "Сланец", terracotta: "Терракота" },
+        catalogLabel: "Каталог мебели (12 предметов — нажмите, чтобы разместить в комнате)",
+        tipLeft: "Перетаскивайте мебель · Тяните пустой фон для орбиты 3D / панорамы",
+        tipRight: "5.20м × 4.00м (20.8 м²)",
+        statLessons: "Пройдено уроков",
+        statSessions: "Сессии Pomodoro",
+        statMinutes: "Минуты обучения",
+        statTheme: "Активная тема",
+        pomoHeading: "Таймер фокуса Pomodoro",
+        pomoDesc: "25 минут концентрированной работы над чертежами, светотехникой и планировкой.",
+        pomoStart: "Старт",
+        pomoPause: "Пауза",
+        pomoReset: "Сброс",
+        pomoFinished: "Сессия 25:00 завершена! +25 мин к статистике обучения.",
+        themesHeading: "8 тем оформления",
+        themesSubheading: "Светлые и тёмные студийные палитры с автосохранением.",
+        notesHeading: "Личный блокнот дизайнера",
+        notesSaved: "Сохранено",
+        notesPlaceholder: "Записывайте замеры комнат, ответы по брифу, формулы расчёта света и выводы по урокам...",
+        notesClear: "Очистить",
+        mentorHeading: "Офлайн ИИ-наставник",
+        mentorSubheading: "Отвечает про эргономику, свет (лм, лк, K, CRI), правило 60/30/10 и этапы ремонта на выбранном языке.",
+        mentorPlaceholder: "Спросите про эргономику, люксы, Кельвины, CRI, 60/30/10 или ремонт...",
+        mentorSend: "Отправить",
+        mentorWelcome: "Здравствуйте! Я ваш ИИ-наставник DesignPath. Выберите тему выше или задайте вопрос про эргономику, освещение (лм, лк, K, CRI), правило 60/30/10 или порядок ремонта.",
+        modalTheory: "Теория и стандарты",
+        modalExample: "Практический пример",
+        modalHomework: "Домашнее задание",
+        markDone: "Отметить пройденным",
+        markUndone: "Снять отметку",
+        prevBtn: "← Назад",
+        nextBtn: "Далее →",
+        toastStatusUpdated: "Статус урока обновлён",
+        toastAdded: "Добавлено:",
+        toastRotated: "Поворот +45°",
+        toastDuplicated: "Предмет дублирован",
+        toastDeleted: "Предмет удалён",
+        toastCleared: "Комната очищена",
+        toastPng: "План сохранён в PNG"
+      },
+      en: {
+        brandTitle: "DesignPath Academy",
+        brandBadge: "60 Days Studio",
+        brandSubtitle: "60 Days Interior Design Studio — From Client Brief to Diploma",
+        progressLabel: "Progress:",
+        tabCurriculum: "Curriculum (60 Lessons)",
+        tabTopics: "Topics & 4 Stages",
+        tabPlanner: "2D / 3D Planner",
+        tabStudio: "Study Studio & Mentor",
+        currTitle: "8 Modules · 60 Lessons",
+        currSubtitle: "Complete interior design roadmap: ergonomics, lighting, materials, MEP, BIM/CAD, 3D, and diploma defense.",
+        searchPlaceholder: "Search lessons, standards, and topics...",
+        allModules: "All Modules (1–8)",
+        filterUncompleted: "Uncompleted Only",
+        filterAll: "Show All",
+        dayLabel: "Day",
+        moduleLabel: "Module",
+        durationSuffix: "min",
+        doneBadge: "Completed",
+        todoBadge: "Planned",
+        openBtn: "Open Lesson",
+        topicsHeading: "7 Core Topics & 4 Learning Stages",
+        topicsSubheading: "Structured learning path from spatial logic and regulations to working drawings and portfolio.",
+        stagesSectionTitle: "4 Sequential Learning Stages",
+        disciplinesSectionTitle: "7 Core Interior Design Disciplines",
+        plannerTitle: "2D CAD & 3D Realistic Interior Planner",
+        plannerSubtitle: "Room 5.20m × 4.00m · 0.5m/1m grid · Window & sunlit beam · Door swing arc · 3D orbit & zoom.",
+        mode2d: "2D CAD Plan",
+        mode3d: "3D Realistic",
+        snapOn: "Snap: ON",
+        snapOff: "Snap: OFF",
+        selectedLabel: "Selected:",
+        noneSelected: "None",
+        rotate45: "↻ 45°",
+        duplicateBtn: "Duplicate",
+        deleteBtn: "Delete",
+        clearBtn: "Clear",
+        exportPng: "PNG",
+        floorLabel: "Floor Material",
+        wallLabel: "Wall Finish",
+        floors: { oak: "Light Oak", walnut: "Dark Walnut", marble: "Carrara Marble", terrazzo: "Terrazzo" },
+        walls: { plaster: "Warm Plaster", sage: "Sage Green", slate: "Slate Blue", terracotta: "Terracotta" },
+        catalogLabel: "Furniture Catalog (12 Pieces — Tap or Click to Place)",
+        tipLeft: "Drag furniture to move · Drag empty space to orbit 3D / pan",
+        tipRight: "5.20m × 4.00m (20.8 m²)",
+        statLessons: "Lessons Completed",
+        statSessions: "Pomodoro Sessions",
+        statMinutes: "Study Minutes",
+        statTheme: "Active Theme",
+        pomoHeading: "Pomodoro Focus Timer",
+        pomoDesc: "25 minutes of deep focus for CAD drafting, lighting calculations, and spatial planning.",
+        pomoStart: "Start",
+        pomoPause: "Pause",
+        pomoReset: "Reset",
+        pomoFinished: "25:00 Focus session completed! +25 study minutes logged.",
+        themesHeading: "8 Color Themes",
+        themesSubheading: "Switch between bright daylight and dark studio atmospheres.",
+        notesHeading: "Personal Notes Scratchpad",
+        notesSaved: "Saved",
+        notesPlaceholder: "Record room measurements, client brief insights, lighting math, and homework notes...",
+        notesClear: "Clear",
+        mentorHeading: "Offline AI Design Mentor",
+        mentorSubheading: "Answers questions on ergonomics, lighting (lm, lx, K, CRI), 60/30/10 rule, and renovation sequence in your language.",
+        mentorPlaceholder: "Ask about ergonomics, lux, Kelvin, CRI, 60/30/10, or renovation sequence...",
+        mentorSend: "Send",
+        mentorWelcome: "Hello! I am your DesignPath AI Mentor. Pick a topic above or ask about ergonomics, lighting (lm, lx, K, CRI), the 60/30/10 rule, or renovation order.",
+        modalTheory: "Theory & Standards",
+        modalExample: "Practical Example",
+        modalHomework: "Homework Assignment",
+        markDone: "Mark Completed",
+        markUndone: "Unmark Completed",
+        prevBtn: "← Prev",
+        nextBtn: "Next →",
+        toastStatusUpdated: "Lesson status updated",
+        toastAdded: "Placed:",
+        toastRotated: "Rotated +45°",
+        toastDuplicated: "Item duplicated",
+        toastDeleted: "Item deleted",
+        toastCleared: "Room cleared",
+        toastPng: "Plan exported as PNG"
+      },
+      zh: {
+        brandTitle: "DesignPath 室内设计学院",
+        brandBadge: "60 Days Studio",
+        brandSubtitle: "60 Days Interior Design Studio — 从客户简报到毕业设计",
+        progressLabel: "学习进度：",
+        tabCurriculum: "课程大纲 (60课)",
+        tabTopics: "核心主题与4阶段",
+        tabPlanner: "2D / 3D 规划器",
+        tabStudio: "学习工作室与AI导师",
+        currTitle: "8个模块 · 60节课程",
+        currSubtitle: "完整室内设计路径：人体工学、照明设计、材料节点、机电工程、BIM/CAD、三维建模与毕业答辩。",
+        searchPlaceholder: "搜索课程、标准或主题...",
+        allModules: "全部模块 (1–8)",
+        filterUncompleted: "仅看未完成",
+        filterAll: "显示全部",
+        dayLabel: "第",
+        moduleLabel: "模块",
+        durationSuffix: "分钟",
+        doneBadge: "已完成",
+        todoBadge: "待学习",
+        openBtn: "打开课程",
+        topicsHeading: "7大核心主题与4个学习阶段",
+        topicsSubheading: "从空间逻辑与建筑规范到施工图纸与作品集的系统学习路径。",
+        stagesSectionTitle: "4个循序渐进的学习阶段",
+        disciplinesSectionTitle: "室内设计师7大核心学科",
+        plannerTitle: "2D CAD 与 3D 写实室内规划器",
+        plannerSubtitle: "房间 5.20m × 4.00m · 0.5m/1m网格 · 窗户与日光束 · 门扇开启弧线 · 3D旋转与缩放。",
+        mode2d: "2D CAD 图纸",
+        mode3d: "3D 立体视图",
+        snapOn: "网格吸附：开启",
+        snapOff: "网格吸附：关闭",
+        selectedLabel: "当前选中：",
+        noneSelected: "无",
+        rotate45: "↻ 45°",
+        duplicateBtn: "复制",
+        deleteBtn: "删除",
+        clearBtn: "清空",
+        exportPng: "导出PNG",
+        floorLabel: "地面材质",
+        wallLabel: "墙面色彩",
+        floors: { oak: "浅色橡木", walnut: "深色胡桃木", marble: "卡拉拉大理石", terrazzo: "水磨石" },
+        walls: { plaster: "暖色艺术漆", sage: "鼠尾草绿", slate: "板岩蓝", terracotta: "赤陶色" },
+        catalogLabel: "家具图库（12件家具 — 点击放置到房间）",
+        tipLeft: "拖动家具移动 · 拖动空白处旋转3D视角或平移",
+        tipRight: "5.20m × 4.00m (20.8 m²)",
+        statLessons: "已完成课程",
+        statSessions: "番茄专注次数",
+        statMinutes: "累计学习分钟",
+        statTheme: "当前主题",
+        pomoHeading: "番茄专注计时器",
+        pomoDesc: "25分钟深度专注，用于施工图绘制、照明计算与平面推敲。",
+        pomoStart: "开始",
+        pomoPause: "暂停",
+        pomoReset: "重置",
+        pomoFinished: "25:00 专注完成！已累计 +25 分钟学习时间。",
+        themesHeading: "8款工作室主题",
+        themesSubheading: "自由切换明亮日间与沉浸暗色界面，自动本地保存。",
+        notesHeading: "设计师个人笔记",
+        notesSaved: "已保存",
+        notesPlaceholder: "记录量房尺寸、客户需求、照明计算公式与课后心得...",
+        notesClear: "清空",
+        mentorHeading: "离线 AI 设计导师",
+        mentorSubheading: "用当前语言解答人体工学、照明（流明/勒克斯/色温K/CRI）、60/30/10配色与装修工序问题。",
+        mentorPlaceholder: "提问：人体工学、照度、色温、CRI、60/30/10 或施工顺序...",
+        mentorSend: "发送",
+        mentorWelcome: "你好！我是你的 DesignPath AI 设计导师。点击上方主题或直接提问人体工学、照明（lm/lx/K/CRI）、60/30/10配色法则或装修工序。",
+        modalTheory: "理论与标准",
+        modalExample: "实战案例",
+        modalHomework: "课后作业",
+        markDone: "标记为已完成",
+        markUndone: "取消完成标记",
+        prevBtn: "← 上一课",
+        nextBtn: "下一课 →",
+        toastStatusUpdated: "课程状态已更新",
+        toastAdded: "已放置：",
+        toastRotated: "已旋转 +45°",
+        toastDuplicated: "已复制家具",
+        toastDeleted: "已删除家具",
+        toastCleared: "房间已清空",
+        toastPng: "已导出 PNG 平面图"
+      },
+      es: {
+        brandTitle: "DesignPath Academy",
+        brandBadge: "60 Days Studio",
+        brandSubtitle: "60 Days Interior Design Studio — Del briefing al proyecto final",
+        progressLabel: "Progreso:",
+        tabCurriculum: "Programa (60 lecciones)",
+        tabTopics: "Temas y 4 Etapas",
+        tabPlanner: "Planificador 2D / 3D",
+        tabStudio: "Estudio y Mentor IA",
+        currTitle: "8 Módulos · 60 Lecciones",
+        currSubtitle: "Programa integral de interiorismo: ergonomía, luz, materiales, instalaciones, BIM/CAD, 3D y diploma.",
+        searchPlaceholder: "Buscar lecciones, normas y temas...",
+        allModules: "Todos los módulos (1–8)",
+        filterUncompleted: "Solo pendientes",
+        filterAll: "Mostrar todas",
+        dayLabel: "Día",
+        moduleLabel: "Módulo",
+        durationSuffix: "min",
+        doneBadge: "Completada",
+        todoBadge: "Pendiente",
+        openBtn: "Abrir lección",
+        topicsHeading: "7 Temas Clave y 4 Etapas de Aprendizaje",
+        topicsSubheading: "Hoja de ruta progresiva desde la lógica espacial y normas hasta planos ejecutivos y portafolio.",
+        stagesSectionTitle: "4 Etapas Secuenciales",
+        disciplinesSectionTitle: "7 Disciplinas Clave del Interiorista",
+        plannerTitle: "Planificador Interior 2D CAD y 3D Realista",
+        plannerSubtitle: "Sala 5.20m × 4.00m · cuadrícula 0.5m/1m · ventana y haz solar · arco de puerta · órbita 3D y zoom.",
+        mode2d: "Plano 2D CAD",
+        mode3d: "Vista 3D",
+        snapOn: "Ajuste: ON",
+        snapOff: "Ajuste: OFF",
+        selectedLabel: "Seleccionado:",
+        noneSelected: "Ninguno",
+        rotate45: "↻ 45°",
+        duplicateBtn: "Duplicar",
+        deleteBtn: "Eliminar",
+        clearBtn: "Limpiar",
+        exportPng: "PNG",
+        floorLabel: "Material de piso",
+        wallLabel: "Acabado de muros",
+        floors: { oak: "Roble Claro", walnut: "Nogal Oscuro", marble: "Mármol Carrara", terrazzo: "Terrazo" },
+        walls: { plaster: "Estuco Cálido", sage: "Verde Salvia", slate: "Azul Pizarra", terracotta: "Terracota" },
+        catalogLabel: "Catálogo de muebles (12 piezas — Toca o haz clic para colocar)",
+        tipLeft: "Arrastra muebles para mover · Arrastra el fondo para orbitar 3D / desplazar",
+        tipRight: "5.20m × 4.00m (20.8 m²)",
+        statLessons: "Lecciones completadas",
+        statSessions: "Sesiones Pomodoro",
+        statMinutes: "Minutos de estudio",
+        statTheme: "Tema activo",
+        pomoHeading: "Temporizador Pomodoro",
+        pomoDesc: "25 minutos de enfoque profundo para planos CAD, iluminación y distribución.",
+        pomoStart: "Iniciar",
+        pomoPause: "Pausar",
+        pomoReset: "Reiniciar",
+        pomoFinished: "¡Sesión 25:00 completada! +25 minutos añadidos.",
+        themesHeading: "8 Temas de Color",
+        themesSubheading: "Elige una paleta clara u oscura con guardado automático.",
+        notesHeading: "Bloc de Notas Personal",
+        notesSaved: "Guardado",
+        notesPlaceholder: "Anota medidas, respuestas del briefing, cálculos de luz y conclusiones...",
+        notesClear: "Limpiar",
+        mentorHeading: "Mentor IA Sin Conexión",
+        mentorSubheading: "Responde sobre ergonomía, luz (lm, lx, K, CRI), regla 60/30/10 y orden de obra en tu idioma.",
+        mentorPlaceholder: "Pregunta sobre ergonomía, lux, Kelvin, CRI, 60/30/10 o reforma...",
+        mentorSend: "Enviar",
+        mentorWelcome: "¡Hola! Soy tu Mentor IA de DesignPath. Elige un tema arriba o pregúntame sobre ergonomía, iluminación (lm, lx, K, CRI), regla 60/30/10 o secuencia de obra.",
+        modalTheory: "Teoría y Estándares",
+        modalExample: "Ejemplo Práctico",
+        modalHomework: "Tarea Práctica",
+        markDone: "Marcar completada",
+        markUndone: "Desmarcar",
+        prevBtn: "← Anterior",
+        nextBtn: "Siguiente →",
+        toastStatusUpdated: "Estado actualizado",
+        toastAdded: "Añadido:",
+        toastRotated: "Girado +45°",
+        toastDuplicated: "Objeto duplicado",
+        toastDeleted: "Objeto eliminado",
+        toastCleared: "Sala limpiada",
+        toastPng: "Plano exportado en PNG"
+      },
+      ar: {
+        brandTitle: "أكاديمية DesignPath",
+        brandBadge: "60 Days Studio",
+        brandSubtitle: "60 Days Interior Design Studio — من موجز العميل إلى التخرج",
+        progressLabel: "التقدم:",
+        tabCurriculum: "المنهج (60 درسًا)",
+        tabTopics: "المحاور والمراحل الأربع",
+        tabPlanner: "مخطط 2D / 3D",
+        tabStudio: "الاستوديو والمرشد الذكي",
+        currTitle: "8 وحدات · 60 درسًا",
+        currSubtitle: "منهج متكامل للتصميم الداخلي: بيئة العمل، الإضاءة، المواد، التمديدات، BIM/CAD، ثلاثي الأبعاد والتخرج.",
+        searchPlaceholder: "ابحث في الدروس والمعايير والمحاور...",
+        allModules: "جميع الوحدات (1–8)",
+        filterUncompleted: "غير المكتملة فقط",
+        filterAll: "عرض الكل",
+        dayLabel: "اليوم",
+        moduleLabel: "الوحدة",
+        durationSuffix: "د",
+        doneBadge: "مكتمل",
+        todoBadge: "في الخطة",
+        openBtn: "فتح الدرس",
+        topicsHeading: "7 محاور أساسية و 4 مراحل للتعلم",
+        topicsSubheading: "خارطة طريق متسلسلة من منطق الفراغ والأنظمة إلى المخططات التنفيذية وملف الأعمال.",
+        stagesSectionTitle: "4 مراحل متتالية للتعلم",
+        disciplinesSectionTitle: "7 تخصصات أساسية لمصمم الديكور",
+        plannerTitle: "مخطط التصميم الداخلي 2D CAD و 3D الواقعي",
+        plannerSubtitle: "الغرفة 5.20م × 4.00م · شبكة 0.5م/1م · نافذة وشعاع شمس · قوس فتح الباب · دوران 3D وتكبير.",
+        mode2d: "مخطط 2D CAD",
+        mode3d: "مجسم 3D",
+        snapOn: "المحاذاة: تشغيل",
+        snapOff: "المحاذاة: إيقاف",
+        selectedLabel: "المحدد:",
+        noneSelected: "لا يوجد",
+        rotate45: "↻ 45°",
+        duplicateBtn: "تكرار",
+        deleteBtn: "حذف",
+        clearBtn: "مسح",
+        exportPng: "PNG",
+        floorLabel: "خامة الأرضية",
+        wallLabel: "تشطيب الجدران",
+        floors: { oak: "بلوط فاتح", walnut: "جوز داكن", marble: "رخام كرارا", terrazzo: "تيرازو" },
+        walls: { plaster: "جص دافئ", sage: "أخضر مريمي", slate: "أزرق أردوازي", terracotta: "تيراكوتا" },
+        catalogLabel: "كتالوج الأثاث (12 قطعة — اضغط لإضافتها إلى الغرفة)",
+        tipLeft: "اسحب الأثاث للتحريك · اسحب الخلفية لتدوير 3D أو التحريك",
+        tipRight: "5.20م × 4.00م (20.8 م²)",
+        statLessons: "الدروس المكتملة",
+        statSessions: "جلسات بومودورو",
+        statMinutes: "دقائق الدراسة",
+        statTheme: "السمة النشطة",
+        pomoHeading: "مؤقت التركيز بومودورو",
+        pomoDesc: "25 دقيقة من التركيز العميق للمخططات الهندسية وحسابات الإضاءة.",
+        pomoStart: "بدء",
+        pomoPause: "إيقاف مؤقت",
+        pomoReset: "إعادة",
+        pomoFinished: "اكتملت جلسة 25:00! تمت إضافة +25 دقيقة.",
+        themesHeading: "8 سمات لونية",
+        themesSubheading: "اختر مظهرًا نهاريًا أو ليليًا مريحًا مع الحفظ التلقائي.",
+        notesHeading: "دفتر ملاحظات المصمم",
+        notesSaved: "محفوظ",
+        notesPlaceholder: "دوّن قياسات الغرف ومتطلبات العميل ومعادلات الإضاءة وملاحظات الدروس...",
+        notesClear: "مسح",
+        mentorHeading: "المرشد الذكي دون إنترنت",
+        mentorSubheading: "يجيب عن بيئة العمل والإضاءة (lm, lx, K, CRI) وقاعدة 60/30/10 ومراحل التنفيذ بلغتك.",
+        mentorPlaceholder: "اسأل عن بيئة العمل، اللوكس، الكلفن، CRI، 60/30/10 أو مراحل التنفيذ...",
+        mentorSend: "إرسال",
+        mentorWelcome: "مرحبًا بك! أنا مرشدك الذكي في DesignPath. اختر محورًا أعلاه أو اسأل عن بيئة العمل، الإضاءة (lm, lx, K, CRI)، قاعدة 60/30/10 أو تسلسل أعمال الترميم.",
+        modalTheory: "النظرية والمعايير",
+        modalExample: "مثال عملي",
+        modalHomework: "الواجب المنزلي",
+        markDone: "تحديد كمكتمل",
+        markUndone: "إلغاء التحديد",
+        prevBtn: "→ السابق",
+        nextBtn: "التالي ←",
+        toastStatusUpdated: "تم تحديث حالة الدرس",
+        toastAdded: "تمت الإضافة:",
+        toastRotated: "تدوير +45°",
+        toastDuplicated: "تم تكرار القطعة",
+        toastDeleted: "تم حذف القطعة",
+        toastCleared: "تم مسح الغرفة",
+        toastPng: "تم تصدير المخطط PNG"
+      },
+      fr: {
+        brandTitle: "DesignPath Academy",
+        brandBadge: "60 Days Studio",
+        brandSubtitle: "60 Days Interior Design Studio — Du brief client au diplôme",
+        progressLabel: "Progression :",
+        tabCurriculum: "Programme (60 leçons)",
+        tabTopics: "Thèmes & 4 Étapes",
+        tabPlanner: "Planificateur 2D / 3D",
+        tabStudio: "Studio & Mentor IA",
+        currTitle: "8 Modules · 60 Leçons",
+        currSubtitle: "Cursus complet d'architecture intérieure : ergonomie, lumière, matériaux, technique, BIM/CAD, 3D et diplôme.",
+        searchPlaceholder: "Rechercher leçons, normes et thèmes...",
+        allModules: "Tous les modules (1–8)",
+        filterUncompleted: "Non terminées",
+        filterAll: "Tout afficher",
+        dayLabel: "Jour",
+        moduleLabel: "Module",
+        durationSuffix: "min",
+        doneBadge: "Terminée",
+        todoBadge: "Prévue",
+        openBtn: "Ouvrir la leçon",
+        topicsHeading: "7 Thèmes Clés & 4 Étapes d'Apprentissage",
+        topicsSubheading: "Feuille de route progressive de la logique spatiale aux plans d'exécution et au portfolio.",
+        stagesSectionTitle: "4 Étapes Séquentielles",
+        disciplinesSectionTitle: "7 Disciplines Clés du Designer",
+        plannerTitle: "Planificateur Intérieur 2D CAD & 3D Réaliste",
+        plannerSubtitle: "Pièce 5,20m × 4,00m · grille 0,5m/1m · fenêtre & rayon solaire · arc de porte · orbite 3D & zoom.",
+        mode2d: "Plan 2D CAD",
+        mode3d: "Vue 3D",
+        snapOn: "Aimant : ON",
+        snapOff: "Aimant : OFF",
+        selectedLabel: "Sélection :",
+        noneSelected: "Aucune",
+        rotate45: "↻ 45°",
+        duplicateBtn: "Dupliquer",
+        deleteBtn: "Supprimer",
+        clearBtn: "Vider",
+        exportPng: "PNG",
+        floorLabel: "Revêtement de sol",
+        wallLabel: "Finition des murs",
+        floors: { oak: "Chêne Clair", walnut: "Noyer Foncé", marble: "Marbre Carrare", terrazzo: "Terrazzo" },
+        walls: { plaster: "Enduit Chaud", sage: "Vert Sauge", slate: "Bleu Ardoise", terracotta: "Terre Cuite" },
+        catalogLabel: "Catalogue mobilier (12 pièces — Cliquez ou touchez pour placer)",
+        tipLeft: "Glissez les meubles · Glissez le fond pour orbiter en 3D / déplacer",
+        tipRight: "5,20m × 4,00m (20,8 m²)",
+        statLessons: "Leçons terminées",
+        statSessions: "Sessions Pomodoro",
+        statMinutes: "Minutes d'étude",
+        statTheme: "Thème actif",
+        pomoHeading: "Minuteur Focus Pomodoro",
+        pomoDesc: "25 minutes de concentration intense pour les plans CAO, l'éclairage et l'agencement.",
+        pomoStart: "Démarrer",
+        pomoPause: "Pause",
+        pomoReset: "Réinit.",
+        pomoFinished: "Session 25:00 terminée ! +25 minutes ajoutées.",
+        themesHeading: "8 Thèmes Couleur",
+        themesSubheading: "Choisissez une palette claire ou sombre enregistrée automatiquement.",
+        notesHeading: "Carnet de Notes Personnel",
+        notesSaved: "Enregistré",
+        notesPlaceholder: "Notez vos relevés de cotes, le brief client, les calculs d'éclairage et exercices...",
+        notesClear: "Effacer",
+        mentorHeading: "Mentor IA Hors Ligne",
+        mentorSubheading: "Répond sur l'ergonomie, la lumière (lm, lx, K, CRI), la règle 60/30/10 et l'ordre des travaux.",
+        mentorPlaceholder: "Posez une question sur l'ergonomie, lux, Kelvin, CRI, 60/30/10 ou chantier...",
+        mentorSend: "Envoyer",
+        mentorWelcome: "Bonjour ! Je suis votre Mentor IA DesignPath. Choisissez un thème ci-dessus ou posez une question sur l'ergonomie, l'éclairage (lm, lx, K, CRI), la règle 60/30/10 ou l'ordre des travaux.",
+        modalTheory: "Théorie & Normes",
+        modalExample: "Exemple Pratique",
+        modalHomework: "Devoir Pratique",
+        markDone: "Marquer terminée",
+        markUndone: "Marquer non terminée",
+        prevBtn: "← Précédent",
+        nextBtn: "Suivant →",
+        toastStatusUpdated: "Statut mis à jour",
+        toastAdded: "Ajouté :",
+        toastRotated: "Pivoté +45°",
+        toastDuplicated: "Objet dupliqué",
+        toastDeleted: "Objet supprimé",
+        toastCleared: "Pièce vidée",
+        toastPng: "Plan exporté en PNG"
+      },
+      tg: {
+        brandTitle: "DesignPath Academy",
+        brandBadge: "60 Days Studio",
+        brandSubtitle: "60 Days Interior Design Studio — Аз бриф то лоиҳаи дипломӣ",
+        progressLabel: "Пешравӣ:",
+        tabCurriculum: "Барнома (60 дарс)",
+        tabTopics: "Мавзӯъҳо ва 4 марҳила",
+        tabPlanner: "Нақшакашии 2D / 3D",
+        tabStudio: "Студия ва Устоди AI",
+        currTitle: "8 модул · 60 дарс",
+        currSubtitle: "Барномаи пурраи тарроҳии дохилӣ: эргономика, равшанӣ, масолеҳ, муҳандисӣ, BIM/CAD, 3D ва диплом.",
+        searchPlaceholder: "Ҷустуҷӯи дарсҳо, меъёрҳо ва мавзӯъҳо...",
+        allModules: "Ҳамаи модулҳо (1–8)",
+        filterUncompleted: "Танҳо нотамом",
+        filterAll: "Нишон додани ҳама",
+        dayLabel: "Рӯзи",
+        moduleLabel: "Модули",
+        durationSuffix: "дақ",
+        doneBadge: "Гузашта",
+        todoBadge: "Дар нақша",
+        openBtn: "Кушодани дарс",
+        topicsHeading: "7 мавзӯи калидӣ ва 4 марҳилаи омӯзиш",
+        topicsSubheading: "Харитаи пайдарпай аз мантиқи фазо ва меъёрҳо то нақшаҳои корӣ ва портфолио.",
+        stagesSectionTitle: "4 марҳилаи пайдарпайи омӯзиш",
+        disciplinesSectionTitle: "7 фанни асосии тарроҳи дохилӣ",
+        plannerTitle: "Нақшакашии 2D CAD ва 3D воқеии интерьер",
+        plannerSubtitle: "Ҳуҷра 5.20м × 4.00м · шабакаи 0.5м/1м · тиреза бо шуои офтоб · камони дар · гардиши 3D ва зум.",
+        mode2d: "Нақшаи 2D CAD",
+        mode3d: "Намуди 3D",
+        snapOn: "Часпак: ФАЪОЛ",
+        snapOff: "Часпак: ХОМӮШ",
+        selectedLabel: "Интихобшуда:",
+        noneSelected: "Нест",
+        rotate45: "↻ 45°",
+        duplicateBtn: "Нусха",
+        deleteBtn: "Нест кардан",
+        clearBtn: "Тоза кардан",
+        exportPng: "PNG",
+        floorLabel: "Масолеҳи фарш",
+        wallLabel: "Ороиши деворҳо",
+        floors: { oak: "Булути равшан", walnut: "Чормағзи торик", marble: "Мармари Каррара", terrazzo: "Терратсо" },
+        walls: { plaster: "Андоваи гарм", sage: "Сабзи мармарак", slate: "Кабуди сланец", terracotta: "Терракота" },
+        catalogLabel: "Феҳристи мебел (12 адад — барои гузоштан пахш кунед)",
+        tipLeft: "Мебелро барои кӯчондан кашед · Фазои холиро барои гардиши 3D кашед",
+        tipRight: "5.20м × 4.00м (20.8 м²)",
+        statLessons: "Дарсҳои гузашта",
+        statSessions: "Сессияҳои Pomodoro",
+        statMinutes: "Дақиқаҳои омӯзиш",
+        statTheme: "Мавзӯи фаъол",
+        pomoHeading: "Таймери тамаркузи Pomodoro",
+        pomoDesc: "25 дақиқа кори амиқ барои нақшаҳои CAD, ҳисоби равшанӣ ва ҷобаҷогузорӣ.",
+        pomoStart: "Оғоз",
+        pomoPause: "Таваққуф",
+        pomoReset: "Аз нав",
+        pomoFinished: "Сессияи 25:00 ба анҷом расид! +25 дақиқа илова шуд.",
+        themesHeading: "8 мавзӯи рангӣ",
+        themesSubheading: "Рангҳои рӯзона ё шабонаро бо сабти худкор интихоб кунед.",
+        notesHeading: "Дафтарчаи шахсии тарроҳ",
+        notesSaved: "Сабт шуд",
+        notesPlaceholder: "Андозаи ҳуҷраҳо, ҷавобҳои бриф, ҳисоби равшанӣ ва хулосаи дарсҳоро нависед...",
+        notesClear: "Тоза кардан",
+        mentorHeading: "Устоди офлайнии AI",
+        mentorSubheading: "Дар бораи эргономика, равшанӣ (лм, лк, K, CRI), қоидаи 60/30/10 ва тартиби таъмир бо забони интихобшуда ҷавоб медиҳад.",
+        mentorPlaceholder: "Дар бораи эргономика, люкс, Келвин, CRI, 60/30/10 ё таъмир пурсед...",
+        mentorSend: "Фиристодан",
+        mentorWelcome: "Салом! Ман устоди AI-и DesignPath ҳастам. Мавзӯеро дар боло интихоб кунед ё дар бораи эргономика, равшанӣ (лм, лк, K, CRI), қоидаи 60/30/10 ё тартиби таъмир пурсед.",
+        modalTheory: "Назария ва меъёрҳо",
+        modalExample: "Мисоли амалӣ",
+        modalHomework: "Вазифаи хонагӣ",
+        markDone: "Ҳамчун гузашта қайд кунед",
+        markUndone: "Қайдро бардоред",
+        prevBtn: "← Қаблӣ",
+        nextBtn: "Баъдӣ →",
+        toastStatusUpdated: "Ҳолати дарс навсозӣ шуд",
+        toastAdded: "Илова шуд:",
+        toastRotated: "Гардиш +45°",
+        toastDuplicated: "Нусхабардорӣ шуд",
+        toastDeleted: "Нест карда шуд",
+        toastCleared: "Ҳуҷра тоза карда шуд",
+        toastPng: "Нақша ба PNG содир шуд"
+      }
+    };
+
+    /* ========================================================================
+       3. ALL 8 MODULES & 60 LESSONS DATA IN ALL 7 LANGUAGES
+       ======================================================================== */
+    const MODULES_DATA = [
+      {
+        id: 1,
+        days: [1, 8],
+        titles: {
+          ru: "Модуль 1. Введение в профессию, бриф и замеры",
+          en: "Module 1. Design Profession, Client Brief & Site Survey",
+          zh: "模块 1. 室内设计职业、客户简报与现场测绘",
+          es: "Módulo 1. Profesión del Diseño, Briefing y Mediciones",
+          ar: "الوحدة 1. مهنة التصميم وموجز العميل والقياس الميداني",
+          fr: "Module 1. Métier du Designer, Brief Client & Relevé",
+          tg: "Модули 1. Касби тарроҳӣ, бриф ва андозагирӣ"
+        }
+      },
+      {
+        id: 2,
+        days: [9, 16],
+        titles: {
+          ru: "Модуль 2. Эргономика, планировка и нормы перепланировки",
+          en: "Module 2. Ergonomics, Space Planning & Renovation Codes",
+          zh: "模块 2. 人体工学、平面布局与改造法规",
+          es: "Módulo 2. Ergonomía, Distribución y Normas de Reforma",
+          ar: "الوحدة 2. بيئة العمل والتخطيط وأنظمة التعديل",
+          fr: "Module 2. Ergonomie, Agencement & Règles de Rénovation",
+          tg: "Модули 2. Эргономика, нақшакашӣ ва меъёрҳои таҷдид"
+        }
+      },
+      {
+        id: 3,
+        days: [17, 24],
+        titles: {
+          ru: "Модуль 3. Композиция, колористика (60/30/10) и стили",
+          en: "Module 3. Composition, Color Theory (60/30/10) & Styles",
+          zh: "模块 3. 空间构图、色彩学 (60/30/10) 与风格体系",
+          es: "Módulo 3. Composición, Color (60/30/10) y Estilos",
+          ar: "الوحدة 3. التكوين ونظرية الألوان (60/30/10) والأنماط",
+          fr: "Module 3. Composition, Couleur (60/30/10) & Styles",
+          tg: "Модули 3. Композитсия, рангшиносӣ (60/30/10) ва услубҳо"
+        }
+      },
+      {
+        id: 4,
+        days: [25, 32],
+        titles: {
+          ru: "Модуль 4. Светодизайн (лм, лк, K, CRI) и электрика",
+          en: "Module 4. Lighting Design (lm, lx, K, CRI) & Electrical",
+          zh: "模块 4. 照明设计 (lm, lx, K, CRI) 与电气规划",
+          es: "Módulo 4. Iluminación (lm, lx, K, CRI) y Electricidad",
+          ar: "الوحدة 4. تصميم الإضاءة (lm, lx, K, CRI) والكهرباء",
+          fr: "Module 4. Éclairage (lm, lx, K, CRI) & Électricité",
+          tg: "Модули 4. Тарроҳии рӯшноӣ (лм, лк, K, CRI) ва барқ"
+        }
+      },
+      {
+        id: 5,
+        days: [33, 40],
+        titles: {
+          ru: "Модуль 5. Материаловедение, узлы примыканий и текстиль",
+          en: "Module 5. Materials, Construction Junctions & Textiles",
+          zh: "模块 5. 材料科学、收口节点与软装织物",
+          es: "Módulo 5. Materiales, Encuentros Constructivos y Textiles",
+          ar: "الوحدة 5. علم المواد وتفاصيل الالتقاء والمنسوجات",
+          fr: "Module 5. Matériaux, Jonctions & Textiles",
+          tg: "Модули 5. Масолеҳшиносӣ, пайвандҳо ва нассоҷӣ"
+        }
+      },
+      {
+        id: 6,
+        days: [41, 46],
+        titles: {
+          ru: "Модуль 6. Инженерия (ОВиК, сантехника, акустика) и стройка",
+          en: "Module 6. MEP Engineering (HVAC, Plumbing, Acoustics) & Build",
+          zh: "模块 6. 机电暖通、给排水、声学与施工管理",
+          es: "Módulo 6. Ingeniería (Clima, Fontanería, Acústica) y Obra",
+          ar: "الوحدة 6. الهندسة (التكييف، السباكة، الصوتيات) والتنفيذ",
+          fr: "Module 6. Ingénierie (CVC, Plomberie, Acoustique) & Chantier",
+          tg: "Модули 6. Муҳандисӣ (вентилятсия, сантехника, акустика) ва сохтмон"
+        }
+      },
+      {
+        id: 7,
+        days: [47, 53],
+        titles: {
+          ru: "Модуль 7. Рабочая документация в ArchiCAD и Revit",
+          en: "Module 7. Working Documentation in ArchiCAD & Revit",
+          zh: "模块 7. ArchiCAD 与 Revit 施工图深化",
+          es: "Módulo 7. Documentación Ejecutiva en ArchiCAD y Revit",
+          ar: "الوحدة 7. المخططات التنفيذية في ArchiCAD و Revit",
+          fr: "Module 7. Plans d'Exécution dans ArchiCAD & Revit",
+          tg: "Модули 7. Ҳуҷҷатгузории корӣ дар ArchiCAD ва Revit"
+        }
+      },
+      {
+        id: 8,
+        days: [54, 60],
+        titles: {
+          ru: "Модуль 8. SketchUp 3D, комплектация, бюджет и диплом",
+          en: "Module 8. SketchUp 3D, Procurement, Budget & Diploma",
+          zh: "模块 8. SketchUp 三维、物料采购、预算与毕业设计",
+          es: "Módulo 8. SketchUp 3D, Compras, Presupuesto y Diploma",
+          ar: "الوحدة 8. SketchUp ثلاثي الأبعاد، التوريد، الميزانية والتخرج",
+          fr: "Module 8. SketchUp 3D, Approvisionnement, Budget & Diplôme",
+          tg: "Модули 8. SketchUp 3D, таъминот, буҷет ва диплом"
+        }
+      }
+    ];
+
+    const LESSON_TITLES_7LANG = {
+      ru: [
+        "Кто такой дизайнер интерьеров: этапы проекта и границы ответственности",
+        "Насмотренность и анализ референсов: свет, цвет, масштаб и текстуры",
+        "Брифинг заказчика: анкета привычек, хранения и реального бюджета",
+        "Сценарии жизни в квартире: утренние и вечерние маршруты движения",
+        "Правила замеров помещения: кроки, диагонали, стояки и высоты",
+        "Обмерный план: перенос замеров в чертёж с привязками и осями",
+        "Функциональное зонирование: приватные и общественные зоны",
+        "Техническое задание (ТЗ): фиксация состава помещений и списка «Табу»",
+        "Основы антропометрии (база Нойферта): габариты и минимальные проходы",
+        "Эргономика прихожей и систем хранения: глубина шкафов и грязная зона",
+        "Эргономика кухни: правило «рабочего треугольника» и высота столешниц",
+        "Эргономика гостиной и столовой: дистанция до ТВ и посадка за столом",
+        "Эргономика спальни, детской и рабочего кабинета: свет и проходы",
+        "Эргономика ванной комнаты и санузла: безопасные отступы сантехники",
+        "Законы перепланировки: несущие стены, мокрые зоны, газ и вентиляция",
+        "Приёмы зонирования: стеклянные перегородки, свет, мебель и трансформация",
+        "Законы композиции: симметрия, асимметрия, ритм, баланс и фокусные точки",
+        "Масштаб и пропорции: золотое сечение и визуальная коррекция потолков",
+        "Колористика и цветовой круг Иттена: тон, светлота и температура",
+        "Правило 60/30/10 и психология цвета: влияние оттенков на геометрию",
+        "Исторические стили: классика, неоклассика, ар-деко и модернизм",
+        "Современные стили: минимализм, сканди, лофт, мид-сенчури и джапанди",
+        "Эклектика и микс стилей: объединение эпох через форму и материал",
+        "Практика мудборда: сборка концепции и палитры комнаты",
+        "Физика света: люмены (лм), люксы (лк), Кельвины (K) и индекс CRI",
+        "Сценарии освещения: общий, функциональный, акцентный и ночной свет",
+        "Виды светильников: треки, антибликовые споты, люстры и LED-профиль",
+        "Расчёт освещённости по нормам люкс для жилых и рабочих комнат",
+        "Группы света, проходные и перекрёстные выключатели, диммирование",
+        "Логика и стандарты высот розеток для кухни, спальни, ТВ и санузла",
+        "Кабельные линии, автоматы защиты, УЗО и дифавтоматы",
+        "Проектирование электрощита, слаботочных сетей (Wi-Fi/RJ-45) и заземления",
+        "Напольные покрытия: инженерная доска, паркет, ламинат и кварцвинил",
+        "Керамогранит и крупноформатная плитка: ректификат, затирка и запил 45°",
+        "Отделка стен: глубокоматовые и моющиеся краски, штукатурка и обои",
+        "Потолки: гипсокартон, матовые натяжные системы и теневые профили",
+        "Узлы примыканий: стык плитки и дерева в один уровень без порожков",
+        "Двери и окна: скрытый монтаж Invisible, высокие полотна и откосы",
+        "Текстиль в интерьере: ниши под карнизы, портьеры, тюль и тест Мартиндейла",
+        "Сенсорный дизайн: баланс матовых, фактурных и тактильных поверхностей",
+        "Водоснабжение и канализация: коллекторы, инсталляции, уклон и защита от протечек",
+        "Отопление, тёплый пол и внутрипольные конвекторы у панорамных окон",
+        "Вентиляция и кондиционирование: бризеры, рекуперация и канальные сплиты",
+        "Звукоизоляция и акустика: защита от воздушного и ударного шума",
+        "Этапы ремонта на стройке: строгая последовательность работ бригад",
+        "Черновые материалы: гипсовая/цементная штукатурка, стяжка и гидроизоляция",
+        "Настройка ArchiCAD / Revit: слои, перья, шрифты и шаблон альбома",
+        "Построение обмерного плана, плана демонтажа и монтажа с экспликацией",
+        "План расстановки мебели с привязками проходов и спецификацией",
+        "План сантехнического оборудования с высотами и центрами выводов",
+        "План полов (направление укладки и запас 7–10%) и план тёплых полов",
+        "Планы потолков, освещения, групп выключателей и розеток",
+        "Развёртки стен всех помещений, ведомости отделки и сборка PDF-альбома",
+        "Быстрое 3D-моделирование объёма комнаты в SketchUp по чертежу",
+        "Настройка материалов, текстур и естественного света в 3D-сцене",
+        "Постановка ракурсов камеры (1400 мм, Two-Point Perspective) и рендер",
+        "Комплектация проекта: таблица артикулов, размеров, цен и аналогов",
+        "Составление сметы ремонта (40/20/40) и управление бюджетом заказчика",
+        "Авторский надзор: чек-лист выездов на стройку и работа с прорабом",
+        "Упаковка кейса в портфолио и защита дипломного проекта (День 60)"
+      ],
+      en: [
+        "Who is an Interior Designer: Project Stages & Scope of Responsibility",
+        "Visual Literacy & Reference Analysis: Light, Color, Scale & Textures",
+        "Client Briefing: Questionnaire on Habits, Storage & Realistic Budget",
+        "Daily Life Scenarios: Morning & Evening Circulation Paths in a Home",
+        "Site Measurement Rules: Hand Croquis, Diagonals, Risers & Heights",
+        "Measured Floor Plan: Translating Field Survey into Scaled CAD Drawings",
+        "Functional Zoning: Separating Public & Private Living Areas",
+        "Technical Design Brief (TЗ): Room Program & 'Taboo' Constraints List",
+        "Anthropometry Basics (Neufert): Human Dimensions & Minimum Clearances",
+        "Entryway & Storage Ergonomics: Wardrobe Depths & Mudroom Zones",
+        "Kitchen Ergonomics: Work Triangle Rule, Counter Heights & Aisles",
+        "Living & Dining Ergonomics: TV Viewing Distance & Table Clearances",
+        "Bedroom, Kids Room & Home Office Ergonomics: Daylight & Seating",
+        "Bathroom & WC Ergonomics: Safe Fixture Clearances & Shower Sizes",
+        "Renovation Laws: Load-Bearing Walls, Wet Zones, Gas & Ventilation",
+        "Zoning Techniques: Glass Partitions, Lighting, Furniture & Flexibility",
+        "Laws of Composition: Symmetry, Asymmetry, Rhythm & Focal Points",
+        "Scale & Proportions: Golden Ratio & Visually Lifting Low Ceilings",
+        "Color Theory & Itten's Wheel: Hue, Value, Chroma & Temperature",
+        "The 60/30/10 Rule & Color Psychology: Reshaping Room Geometry",
+        "Historical Styles: Classic, Neoclassical, Art Deco & Modernism",
+        "Contemporary Styles: Minimalism, Scandi, Loft, Mid-Century & Japandi",
+        "Eclecticism & Style Mixing: Uniting Eras via Form, Color & Material",
+        "Moodboard Practice: Assembling Concept & 60/30/10 Room Palette",
+        "Physics of Light: Lumens (lm), Lux (lx), Kelvin (K) & CRI Index",
+        "Lighting Layers: Ambient, Task, Accent & Nighttime Guidance Light",
+        "Luminaire Types: Magnetic Tracks, Anti-Glare Spots & LED Profiles",
+        "Illuminance Calculations: Lux Standards for Kitchen, Bath & Living",
+        "Lighting Circuits, Two-Way / Cross Switches & Dimming Controls",
+        "Electrical Socket Standards: Heights for Kitchen, Bed, Media & Bath",
+        "Cable Routing, Circuit Breakers, RCD & RCBO Electrical Safety",
+        "Distribution Board Design, Low-Voltage Wi-Fi/RJ-45 & Grounding",
+        "Flooring Materials: Engineered Wood, Parquet, Laminate & SPC Vinyl",
+        "Porcelain & Large Slabs: Rectified Edges, Epoxy Grout & 45° Miters",
+        "Wall Finishes: Deep-Matte & Scrubbable Paints, Plaster & Wallpaper",
+        "Ceilings: Gypsum Board, Matte Stretch Ceilings & Shadow Gaps",
+        "Material Junctions: Flush Tile-to-Wood Transitions Without Thresholds",
+        "Doors & Windows: Concealed Invisible Doors, Tall Leaves & Reveals",
+        "Interior Textiles: Curtain Pockets, Drapery & Martindale Abrasion Test",
+        "Sensory Design: Balancing Matte, Textured & Tactile Surfaces",
+        "Water Supply & Drainage: Manifolds, Concealed Cisterns & Leak Guards",
+        "Heating, Underfloor Systems & Trench Convectors by Glazing",
+        "Ventilation & HVAC: Fresh-Air Breathers, HRV & Ducted Split Units",
+        "Soundproofing & Acoustics: Airborne vs. Impact Noise Control",
+        "Construction Sequence: Strict Step-by-Step Trade Order on Site",
+        "Rough-In Materials: Gypsum vs. Cement Plaster, Screed & Waterproofing",
+        "ArchiCAD / Revit Setup: Layers, Pen Weights, Fonts & Sheet Templates",
+        "Measured, Demolition & New Partition Plans with Room Schedules",
+        "Furniture Layout Plan with Walkway Dimensions & Item Schedules",
+        "Plumbing Plan with Exact Fixture Centerlines & Mounting Heights",
+        "Flooring Plan (Laying Direction + 7–10% Waste) & Underfloor Heating",
+        "Ceiling, Lighting, Switching Circuit & Socket Layout Plans",
+        "Interior Wall Elevations, Finish Schedules & Full PDF Drawing Set",
+        "Fast 3D Room Massing & Modeling in SketchUp from 2D Plans",
+        "Applying Materials, Textures & Natural Sunlight in a 3D Scene",
+        "Camera Framing (1400mm Eye Level, Two-Point Perspective) & Render",
+        "Project Procurement: FF&E Specification Table, SKUs & Swaps",
+        "Renovation Cost Estimate (40/20/40) & Client Budget Management",
+        "Site Supervision (Author's Control): Inspection Checklist & Contractors",
+        "Portfolio Case Study Packaging & Final Diploma Defense (Day 60)"
+      ],
+      zh: [
+        "室内设计师职责：项目全流程与工作边界",
+        "审美与案例拆解：光线、色彩、尺度与肌理分析",
+        "客户需求简报：生活习惯、收纳容量与真实预算调研",
+        "住宅生活动线：早晚作息路径与功能流线规划",
+        "现场量房规范：手绘草图、对角线校核、立管与标高",
+        "原始测绘图：将现场测量转化为精确比例图纸",
+        "功能分区逻辑：动静分区与公私空间划分",
+        "设计任务书（TЗ）：明确空间清单与“禁忌”列表",
+        "人体工学基础（诺伊费特标准）：人体尺度与最小净距",
+        "玄关与收纳工学：衣柜进深与落尘区设计",
+        "厨房人体工学：“工作三角”法则、台面高度与通道尺度",
+        "客餐厅人体工学：电视视距与餐椅离席空间",
+        "卧室、儿童房与书房工学：采光方向与坐姿尺度",
+        "卫浴空间人体工学：洁具安全间距与淋浴区尺寸",
+        "空间改造法规：承重墙、湿区红线、燃气与排风规范",
+        "空间隔断手法：玻璃隔断、灯光、家具与可变空间",
+        "构图基本法则：对称、非对称平衡、韵律与视觉焦点",
+        "比例与尺度：黄金分割与低层高视觉拉伸技巧",
+        "色彩学与伊顿色相环：色相、明度、纯度与冷暖",
+        "60/30/10 配色法则与色彩心理学：重塑空间比例感",
+        "古典风格体系：古典、新古典、装饰艺术与现代主义",
+        "当代主流风格：极简、北欧、工业风、中古现代与日式侘寂",
+        "混搭与折衷主义：通过造型、色彩与材质统一时代",
+        "情绪板实战：搭建空间概念与 60/30/10 色彩方案",
+        "照明物理基础：流明 (lm)、勒克斯 (lx)、色温 (K) 与显色指数 CRI",
+        "多层次照明场景：基础照明、功能照明、重点照明与夜灯",
+        "灯具选型与安装：磁吸轨道灯、防眩射灯与铝型材灯带",
+        "各功能区照度计算：厨房、卫浴与起居室勒克斯标准",
+        "照明回路分组、双控多控开关与调光控制逻辑",
+        "插座高度与点位规范：厨房、床头、电视墙与卫浴",
+        "强电线管敷设、断路器选型与漏电保护安全",
+        "配电箱回路规划、弱电网络 (Wi-Fi/RJ-45) 与接地",
+        "地面饰面材料：多层实木、拼花地板、强化地板与石晶地板",
+        "岩板与大规格瓷砖：通体切边、环氧彩砂与 45° 海棠角",
+        "墙面饰面工艺：超哑光与耐擦洗涂料、艺术灰泥与墙布",
+        "吊顶系统：石膏板吊顶、哑光软膜与极简阴影缝",
+        "材料收口节点：瓷砖与木地板同平面无压条衔接",
+        "门窗系统：隐形门安装、超高门扇与极简窗套收边",
+        "软装织物设计：窗帘盒预留、布艺垂感与马丁代尔耐磨测试",
+        "多感官材质搭配：哑光、肌理与触感平衡",
+        "给排水工程：分水器、壁挂马桶水箱、排水坡度与漏水保护",
+        "采暖系统、地暖构造与落地窗地沟散热器",
+        "新风与空调系统：壁挂新风机、全热交换与风管机",
+        "室内声学与隔音：空气声与楼板撞击声控制",
+        "标准装修施工顺序：各工种进场与交叉作业时序",
+        "基层隐蔽材料：石膏/水泥砂浆找平、地坪与防水涂刷",
+        "ArchiCAD / Revit 样板设置：图层、线宽、字体与图框",
+        "原始测绘图、拆除图、新建隔墙图与房间面积表",
+        "平面家具布置图：通行尺寸标注与家具编号表",
+        "给排水点位施工图：中心定位尺寸与离地安装高度",
+        "地面铺装图（铺贴方向与 7–10% 损耗）及地暖布置图",
+        "吊顶造型图、灯具定位、开关控制与强弱电插座图",
+        "全屋墙面立面展开图、材料表与 PDF 施工图册导出",
+        "基于平面图在 SketchUp 中快速搭建三维空间体量",
+        "三维场景材质贴图赋予与自然日光参数设置",
+        "相机构图法则（1400mm 视高、两点透视）与效果渲染",
+        "项目物料采购清单：型号编码、尺寸、报价与替代方案",
+        "装修预算编制（40/20/40 比例）与客户资金管控",
+        "施工现场设计师巡检：验收清单与工长沟通协调",
+        "作品集案例排版与毕业设计项目答辩（第60天）"
+      ],
+      es: [
+        "Quién es el diseñador de interiores: fases del proyecto y responsabilidades",
+        "Cultura visual y análisis de referencias: luz, color, escala y texturas",
+        "Briefing del cliente: cuestionario de hábitos, almacenaje y presupuesto real",
+        "Escenarios de vida en casa: recorridos matutinos y nocturnos",
+        "Reglas de medición: croquis a mano, diagonales, bajantes y alturas",
+        "Plano de levantamiento: traslado de medidas a plano con cotas y ejes",
+        "Zonificación funcional: separación entre áreas públicas y privadas",
+        "Briefing técnico (TЗ): programa de estancias y lista de «Tabúes»",
+        "Bases de antropometría (Neufert): dimensiones humanas y pasos mínimos",
+        "Ergonomía de recibidor y almacenaje: fondos de armario y zona sucia",
+        "Ergonomía de cocina: triángulo de trabajo, alturas de encimera y pasos",
+        "Ergonomía de salón y comedor: distancia al televisor y espacio de sillas",
+        "Ergonomía de dormitorio, cuarto infantil y despacho: luz y circulación",
+        "Ergonomía de baño y aseo: distancias seguras entre sanitarios",
+        "Leyes de reforma: muros de carga, zonas húmedas, gas y ventilación",
+        "Técnicas de zonificación: cerramientos de vidrio, luz, mobiliario y flexibilidad",
+        "Leyes de composición: simetría, asimetría, ritmo, equilibrio y puntos focales",
+        "Escala y proporciones: proporción áurea y corrección visual de techos",
+        "Colorimetría y círculo de Itten: tono, luminosidad y temperatura",
+        "Regla 60/30/10 y psicología del color: cómo el tono altera la geometría",
+        "Estilos históricos: clásico, neoclásico, art déco y modernismo",
+        "Estilos contemporáneos: minimalismo, nórdico, loft, mid-century y Japandi",
+        "Eclecticismo y mezcla de estilos: unir épocas mediante forma y material",
+        "Práctica de moodboard: montaje de concepto y paleta de habitación",
+        "Física de la luz: lúmenes (lm), lux (lx), Kelvin (K) e índice CRI",
+        "Escenas de iluminación: luz general, funcional, de acento y nocturna",
+        "Tipos de luminarias: carriles magnéticos, focos antideslumbrantes y perfiles LED",
+        "Cálculo de iluminancia según niveles de lux para cada estancia",
+        "Circuitos de luz, interruptores conmutados, cruzamientos y regulación",
+        "Lógica y alturas estándar de tomas para cocina, dormitorio, TV y baño",
+        "Líneas de cableado, magnetotérmicos, diferenciales y protección eléctrica",
+        "Cuadro eléctrico, redes de datos (Wi-Fi/RJ-45) y puesta a tierra",
+        "Pavimentos: tarima multicapa, parqué, laminado y vinílico SPC",
+        "Porcelánico y gran formato: rectificado, junta epoxi y inglete a 45°",
+        "Revestimientos de muros: pinturas ultramates y lavables, estuco y papel",
+        "Techos: placa de yeso laminado, techos tensados mates y foseados",
+        "Encuentros constructivos: unión enrasada de cerámica y madera sin perfiles",
+        "Puertas y ventanas: puertas ocultas Invisible, hojas altas y jambas",
+        "Textiles en interiorismo: fosas de cortina, caídas y test Martindale",
+        "Diseño sensorial: equilibrio de superficies mates, texturizadas y táctiles",
+        "Fontanería y saneamiento: colectores, cisternas empotradas y antifugas",
+        "Calefacción, suelo radiante y convectores de suelo junto a ventanales",
+        "Ventilación y climatización: recuperadores de calor y conductos ocultos",
+        "Aislamiento acústico: control de ruido aéreo y de impacto",
+        "Fases de reforma en obra: secuencia estricta de gremios",
+        "Materiales base: enlucido de yeso o cemento, solera e impermeabilización",
+        "Configuración de ArchiCAD / Revit: capas, plumillas, textos y plantilla",
+        "Planos de estado actual, demolición y tabiquería con cuadro de áreas",
+        "Plano de distribución de mobiliario con cotas de paso y leyenda",
+        "Plano de fontanería con ejes y alturas de tomas de agua y desagüe",
+        "Plano de suelos (sentido de colocación + 7–10% merma) y suelo radiante",
+        "Planos de techos, iluminación, circuitos de interruptores y tomas",
+        "Alzados interiores de muros, cuadros de acabados y álbum PDF",
+        "Modelado 3D rápido del volumen en SketchUp a partir del plano",
+        "Configuración de materiales, texturas e iluminación natural en 3D",
+        "Encuadre de cámara (altura 1400 mm, perspectiva de dos puntos) y render",
+        "Compras y equipamiento: tabla de referencias, medidas, precios y alternativas",
+        "Presupuesto de reforma (40/20/40) y control financiero del cliente",
+        "Dirección de obra: checklist de visitas y coordinación con el constructor",
+        "Presentación de caso en portafolio y defensa del proyecto final (Día 60)"
+      ],
+      ar: [
+        "من هو مصمم الديكور الداخلي: مراحل المشروع وحدود المسؤولية",
+        "التغذية البصرية وتحليل المراجع: الضوء واللون والمقياس والملمس",
+        "موجز العميل: استبيان العادات والتخزين والميزانية الواقعية",
+        "سيناريوهات الحياة في المنزل: مسارات الحركة الصباحية والمسائية",
+        "قواعد رفع القياسات: الكروكي اليدوي والأقطار والأعمدة والارتفاعات",
+        "مخطط الوضع القائم: تحويل القياسات الميدانية إلى رسم هندسي",
+        "التقسيم الوظيفي: الفصل بين المناطق العامة والخاصة",
+        "وثيقة المتطلبات الفنية: تحديد الغرف وقائمة المحظورات",
+        "أساسيات الأنثروبومتري (نويفرت): أبعاد الإنسان وأقل عرض للممرات",
+        "بيئة عمل المدخل والتخزين: عمق الخزائن ومنطقة الأحذية",
+        "بيئة عمل المطبخ: مثلث الحركة وارتفاع أسطح العمل والممرات",
+        "بيئة عمل غرفة المعيشة والطعام: مسافة التلفاز وحركة الكراسي",
+        "بيئة عمل غرفة النوم والأطفال والمكتب: الإضاءة والحركة",
+        "بيئة عمل الحمام: المسافات الآمنة حول الأدوات الصحية",
+        "قوانين التعديل المعماري: الجدران الحاملة والمناطق الرطبة والتهوية",
+        "أساليب تقسيم المساحات: القواطع الزجاجية والإضاءة والأثاث",
+        "قوانين التكوين: التماثل والتوازن غير المتماثل والإيقاع ونقاط التركيز",
+        "المقياس والنسب: النسبة الذهبية ورفع الأسقف بصريًا",
+        "نظرية الألوان ودائرة إيتن: اللون والسطوع ودرجة الحرارة",
+        "قاعدة 60/30/10 وسيكولوجية الألوان: تأثير الظلال على أبعاد الغرفة",
+        "الأنماط التاريخية: الكلاسيكي والنيوكلاسيكي والآرت ديكو والحداثة",
+        "الأنماط المعاصرة: البساطة والاسكندنافي واللوفت ومنتصف القرن واليابندي",
+        "الانتقائية ومزج الأنماط: توحيد العصور عبر الشكل والخامة",
+        "تطبيق لوحة الإلهام (Moodboard): بناء مفهوم ولوحة ألوان الغرفة",
+        "فيزياء الإضاءة: اللومن (lm) واللوكس (lx) والكلفن (K) ومؤشر CRI",
+        "مشاهد الإضاءة: العامة والوظيفية والتركيزية والإضاءة الليلية",
+        "أنواع وحدات الإنارة: المسارات المغناطيسية والسبوت المانع للتوهج",
+        "حساب شدة الإضاءة باللوكس لغرف المعيشة والمطبخ والعمل",
+        "دوائر الإنارة والمفاتيح التبادلية ومخفتات الإضاءة",
+        "معايير ارتفاعات المقابس الكهربائية للمطبخ والنوم والتلفاز والحمام",
+        "مسارات الكابلات والقواطع وحماية التسرب الأرضي",
+        "تصميم لوحة الكهرباء والشبكات (Wi-Fi/RJ-45) والتأريض",
+        "أرضيات الخشب: الهندسي والباركيه واللامينيت والفينيل SPC",
+        "البورسلين والألواح الكبيرة: الحواف المقصوصة والترويبة الإيبوكسية",
+        "تشطيب الجدران: الدهانات المطفية القابلة للغسل والجص وورق الجدران",
+        "الأسقف: الجبس بورد والأسقف المشدودة المطفية والفواصل الظلية",
+        "تفاصيل الالتقاء: دمج البلاط والخشب بمستوى واحد دون فواصل بارزة",
+        "الأبواب والنوافذ: الأبواب المخفية والارتفاعات العالية والحواف",
+        "المنسوجات الداخلية: تجاويف الستائر واختبار مارتنديل للمتانة",
+        "التصميم الحسي: توازن الأسطح المطفية والملموسة",
+        "السباكة والصرف: المجمعات والسيفونات المخفية وحماية التسرب",
+        "التدفئة والتدفئة الأرضية والدفايات الغاطسة عند النوافذ الكبيرة",
+        "التهوية والتكييف: وحدات الهواء النقي واستعادة الحرارة والتكييف المخفي",
+        "العزل الصوتي والصوتيات: تقليل الضوضاء الهوائية والصدمات",
+        "مراحل التنفيذ في الموقع: التسلسل الدقيق لأعمال المقاولين",
+        "مواد التأسيس: اللياسة الجبسية والأسمنتية والصبّة والعزل المائي",
+        "إعداد ArchiCAD / Revit: الطبقات والأقلام والخطوط وقالب اللوحات",
+        "مخططات القياس والهدم والبناء مع جدول مساحات الغرف",
+        "مخطط توزيع الأثاث مع أبعاد الممرات وجدول القطع",
+        "مخطط السباكة مع محاور وارتفاعات نقاط المياه والصرف",
+        "مخطط الأرضيات (اتجاه التركيب + 10% هالك) والتدفئة الأرضية",
+        "مخططات الأسقف والإنارة ومجموعات المفاتيح والمقابس",
+        "واجهات الجدران الداخلية وجداول التشطيب وتجميع ملف PDF",
+        "النمذجة ثلاثية الأبعاد السريعة في SketchUp انطلاقًا من المخطط",
+        "ضبط الخامات والإكساءات وضوء الشمس الطبيعي في المشهد ثلاثي الأبعاد",
+        "ضبط زوايا الكاميرا (ارتفاع 1400 مم ومنظور نقطتين) والرندر",
+        "توريد المشروع: جدول الأكواد والأبعاد والأسعار والبدائل",
+        "إعداد ميزانية التنفيذ (40/20/40) وإدارة تكاليف العميل",
+        "الإشراف الهندسي: قائمة فحص الموقع والتنسيق مع المقاول",
+        "تجهيز ملف الأعمال ومناقشة مشروع التخرج (اليوم 60)"
+      ],
+      fr: [
+        "Qui est le designer d'intérieur : étapes du projet et responsabilités",
+        "Culture visuelle et analyse de références : lumière, couleur, échelle et textures",
+        "Brief client : questionnaire sur les habitudes, rangements et budget réel",
+        "Scénarios de vie : parcours matinaux et soirées dans le logement",
+        "Règles de relevé : croquis à main levée, diagonales, gaines et hauteurs",
+        "Plan d'état des lieux : transcription du relevé en plan coté avec axes",
+        "Zonage fonctionnel : séparation des espaces publics et privés",
+        "Cahier des charges (TЗ) : programme des pièces et liste des « Tabous »",
+        "Bases d'anthropométrie (Neufert) : gabarits humains et passages minimaux",
+        "Ergonomie de l'entrée et des rangements : profondeurs et zone humide",
+        "Ergonomie de la cuisine : triangle d'activité, hauteurs et circulations",
+        "Ergonomie du salon et salle à manger : distance TV et dégagements chaises",
+        "Ergonomie chambre, enfant et bureau : lumière naturelle et assise",
+        "Ergonomie salle de bain et WC : distances de sécurité des sanitaires",
+        "Règles de rénovation : murs porteurs, zones humides, gaz et ventilation",
+        "Techniques de zonage : verrières, éclairage, mobilier et modularité",
+        "Lois de composition : symétrie, asymétrie, rythme, équilibre et points focaux",
+        "Échelle et proportions : nombre d'or et correction visuelle des plafonds",
+        "Colorimétrie et cercle d'Itten : teinte, luminosité et température",
+        "Règle 60/30/10 et psychologie des couleurs : modifier la géométrie perçue",
+        "Styles historiques : classique, néoclassique, art déco et modernisme",
+        "Styles contemporains : minimalisme, scandinave, loft, mid-century et Japandi",
+        "Éclectisme et mélange des styles : unir les époques par forme et matière",
+        "Pratique du moodboard : assemblage du concept et palette de pièce",
+        "Physique de la lumière : lumens (lm), lux (lx), Kelvin (K) et indice IRC/CRI",
+        "Scénarios d'éclairage : général, fonctionnel, accentuation et veilleuse",
+        "Types de luminaires : rails magnétiques, spots anti-éblouissement et profilés LED",
+        "Calcul d'éclairement selon les normes lux par pièce",
+        "Circuits lumineux, va-et-vient, télérupteurs et variation",
+        "Normes et hauteurs des prises pour cuisine, chambre, TV et salle d'eau",
+        "Cheminements de câbles, disjoncteurs, différentiels et sécurité électrique",
+        "Tableau électrique, réseaux faibles (Wi-Fi/RJ-45) et mise à la terre",
+        "Revêtements de sol : contrecollé, parquet massif, stratifié et vinyle SPC",
+        "Grès cérame et grands formats : bords rectifiés, joint époxy et coupe 45°",
+        "Finitions murales : peintures mates et lessivables, enduits et papiers peints",
+        "Plafonds : plaques de plâtre, plafonds tendus mats et joints creux",
+        "Détails de jonction : raccord carrelage-parquet à niveau sans barre de seuil",
+        "Portes et fenêtres : portes invisibles affleurantes, grandes hauteurs et tableaux",
+        "Textiles : gorges à rideaux, voilages et test d'abrasion Martindale",
+        "Design sensoriel : équilibre des surfaces mates, texturées et tactiles",
+        "Plomberie et évacuations : collecteurs, bâti-supports, pentes et antifuite",
+        "Chauffage, plancher chauffant et convecteurs encastrés au sol",
+        "Ventilation et climatisation : VMC double flux et gainables invisibles",
+        "Isolation acoustique : bruits aériens et bruits d'impact",
+        "Phases de chantier : ordre chronologique strict des corps d'état",
+        "Matériaux de gros œuvre : enduits plâtre/ciment, chape et étanchéité",
+        "Paramétrage ArchiCAD / Revit : calques, plumes, polices et gabarit",
+        "Plans état des lieux, démolition et cloisons avec tableau des surfaces",
+        "Plan d'implantation mobilier avec cotes de passage et nomenclature",
+        "Plan de plomberie avec axes et hauteurs des arrivées et évacuations",
+        "Plan de sols (sens de pose + 7–10% de chute) et plancher chauffant",
+        "Plans de plafonds, éclairage, commandes et prises électriques",
+        "Élévations murales, tableaux de finitions et dossier complet PDF",
+        "Modélisation 3D rapide des volumes dans SketchUp depuis le plan",
+        "Réglage des matériaux, textures et lumière naturelle dans la scène 3D",
+        "Cadrage caméra (hauteur 1400 mm, perspective 2 points) et rendu",
+        "Approvisionnement FF&E : tableau références, dimensions, prix et variantes",
+        "Budget de rénovation (40/20/40) et gestion financière client",
+        "Suivi de chantier : check-list de visite et coordination entreprises",
+        "Mise en page du portfolio et soutenance du projet de diplôme (Jour 60)"
+      ],
+      tg: [
+        "Тарроҳи дохилӣ кист: марҳилаҳои лоиҳа ва ҳудуди масъулият",
+        "Биниши касбӣ ва таҳлили намунаҳо: рӯшноӣ, ранг, миқёс ва матоъ",
+        "Брифи фармоишгар: пурсишномаи одатҳо, нигоҳдорӣ ва буҷети воқеӣ",
+        "Сенарияҳои зиндагӣ дар хона: масирҳои ҳаракати субҳ ва шом",
+        "Қоидаҳои андозагирии ҳуҷра: кроки, диагоналҳо, қубурҳо ва баландӣ",
+        "Нақшаи ченак: кӯчондани андозаҳо ба нақша бо меҳварҳо",
+        "Минтақабандии функсионалӣ: қисмҳои хусусӣ ва умумӣ",
+        "Супориши техникӣ (ТЗ): сабти таркиби ҳуҷраҳо ва рӯйхати «Мамнӯъ»",
+        "Асосҳои антропометрия (Нойферт): андозаҳои инсон ва гузаргоҳҳои ҳадди ақал",
+        "Эргономикаи даромадгоҳ ва нигоҳдорӣ: умқи ҷевонҳо ва минтақаи пойафзол",
+        "Эргономикаи ошхона: қоидаи «секунҷаи корӣ» ва баландии миз",
+        "Эргономикаи меҳмонхона ва ошхона: масофа то ТВ ва нишаст дар сари миз",
+        "Эргономикаи хобгоҳ, кӯдакона ва утоқи корӣ: рӯшноӣ ва гузаргоҳҳо",
+        "Эргономикаи ҳаммом ва ташноб: фосилаҳои бехатари сантехника",
+        "Қонунҳои таҷдиди нақша: деворҳои борбардор, минтақаҳои тар, газ ва вентилятсия",
+        "Усулҳои минтақабандӣ: деворҳои шишагӣ, рӯшноӣ, мебел ва тағйирёбӣ",
+        "Қонунҳои композитсия: симметрия, асимметрия, маром ва нуқтаҳои тамаркуз",
+        "Миқёс ва таносуб: буриши тиллоӣ ва баланд бардоштани шифт ба таври визуалӣ",
+        "Рангшиносӣ ва давраи рангии Иттен: тобиш, равшанӣ ва ҳарорат",
+        "Қоидаи 60/30/10 ва равоншиносии ранг: таъсири рангҳо ба геометрияи ҳуҷра",
+        "Услубҳои таърихӣ: классикӣ, неоклассикӣ, ар-деко ва модернизм",
+        "Услубҳои муосир: минимализм, скандинавӣ, лофт, мид-сенчури ва ҷапандӣ",
+        "Эклектика ва омезиши услубҳо: муттаҳид кардани давраҳо тавассути шакл ва мавод",
+        "Амалияи мудборд: ҷамъоварии консепсия ва палитраи ҳуҷра",
+        "Физикаи рӯшноӣ: люмен (лм), люкс (лк), Келвин (K) ва индекси CRI",
+        "Сенарияҳои равшанӣ: умумӣ, функсионалӣ, таъкидӣ ва шабона",
+        "Намудҳои чароғҳо: трекҳо, спотҳои зиддидурахш ва профили LED",
+        "Ҳисоби равшаннокӣ тибқи меъёрҳои люкс барои ҳуҷраҳои истиқоматӣ ва корӣ",
+        "Гурӯҳҳои рӯшноӣ, калидҳои гузаранда ва танзими равшанӣ (диммер)",
+        "Мантиқ ва стандартҳои баландии васлакҳо барои ошхона, хобгоҳ, ТВ ва ҳаммом",
+        "Хатҳои кабелӣ, автоматҳои муҳофизатӣ ва УЗО",
+        "Тарҳрезии сипари барқ, шабакаҳои сустҷараён (Wi-Fi/RJ-45) ва заминкунӣ",
+        "Фаршпӯшҳо: тахтаи муҳандисӣ, паркет, ламинат ва кварсвинил",
+        "Керамогранит ва плиткаи калонҳаҷм: ректификат, затирка ва буриши 45°",
+        "Ороиши деворҳо: рангҳои матии шусташаванда, андова ва обой",
+        "Шифтҳо: гипсокартон, шифтҳои кашиши матӣ ва профилҳои сояафкан",
+        "Пайвандҳо: пайвасти плитка ва чӯб дар як сатҳ бе остона",
+        "Дарҳо ва тирезаҳо: васлкунии пинҳонии Invisible, дарҳои баланд ва нишебӣ",
+        "Нассоҷӣ дар интерьер: ҷойи карниз, пардаҳо, тор ва санҷиши Мартиндейл",
+        "Дизайни ҳиссӣ: тавозуни сатҳҳои матӣ, бофтадор ва ламсӣ",
+        "Обтаъминкунӣ ва канализатсия: коллекторҳо, инсталлятсия, нишебӣ ва муҳофизат",
+        "Гармидиҳӣ, фарши гарм ва конвекторҳои дохилифаршӣ дар назди тирезаҳо",
+        "Вентилятсия ва кондитсионер: бризерҳо, рекуператсия ва сплитҳои каналӣ",
+        "Садоизолятсия ва акустика: муҳофизат аз садои ҳавоӣ ва зарбавӣ",
+        "Марҳилаҳои таъмир дар сохтмон: пайдарпайии қатъии кори устоҳо",
+        "Масолеҳи аввалия: андоваи гаҷӣ/сементӣ, стяжка ва гидроизолятсия",
+        "Танзими ArchiCAD / Revit: қабатҳо, қаламҳо, ҳуруфҳо ва қолаби албом",
+        "Сохтани нақшаи ченак, вайронкунӣ ва васлкунӣ бо экспликатсия",
+        "Нақшаи ҷойгиркунии мебел бо андозаи гузаргоҳҳо ва мушаххасот",
+        "Нақшаи таҷҳизоти сантехникӣ бо баландӣ ва маркази баромадҳо",
+        "Нақшаи фаршҳо (самти чидан ва захираи 7–10%) ва нақшаи фарши гарм",
+        "Нақшаҳои шифт, равшанӣ, гурӯҳҳои калидҳо ва васлакҳо",
+        "Намудҳои девори ҳамаи ҳуҷраҳо, ҷадвали ороиш ва ҷамъоварии PDF-албом",
+        "Моделсозии зуди 3D-и ҳаҷми ҳуҷра дар SketchUp аз рӯи нақша",
+        "Танзими масолеҳ, текстура ва рӯшноии табиӣ дар саҳнаи 3D",
+        "Гузоштани кунҷи камера (1400 мм, Two-Point Perspective) ва рендер",
+        "Таъминоти лоиҳа: ҷадвали артикулҳо, андозаҳо, нархҳо ва аналогҳо",
+        "Тартиб додани сметаи таъмир (40/20/40) ва идоракунии буҷети фармоишгар",
+        "Назорати муаллифӣ: рӯйхати санҷиши сафар ба сохтмон ва кор бо прораб",
+        "Омода кардани портфолио ва ҳимояи лоиҳаи дипломӣ (Рӯзи 60)"
+      ]
+    };
+
+    function getLessonData(day, lang) {
+      const l = LANGS.includes(lang) ? lang : "ru";
+      const idx = Math.max(0, Math.min(59, day - 1));
+      const mod = MODULES_DATA.find((m) => day >= m.days[0] && day <= m.days[1]) || MODULES_DATA[0];
+      const title = (LESSON_TITLES_7LANG[l] && LESSON_TITLES_7LANG[l][idx]) || LESSON_TITLES_7LANG.en[idx];
+      const modTitle = mod.titles[l] || mod.titles.en;
+      const duration = 35 + ((day * 5) % 25);
+
+      const copy = {
+        ru: {
+          theory: `Ключевые стандарты и правила темы «${title}» (${modTitle}). Разбираем нормативные размеры в миллиметрах, правила эргономики, строительные ограничения и типичные ошибки новичков при проектировании жилых помещений.`,
+          example: `Студийный разбор на примере комнаты 5.20м × 4.00м: проверяем проходы не менее 750–900 мм, траектории открывания створок, баланс освещения 2700–4000K (CRI > 90) и пропорцию цвета 60/30/10.`,
+          homework: `Практическое задание: составьте чек-лист из 5 контрольных пунктов по теме «${title}», проверьте его в 2D/3D-планировщике приложения и запишите выводы в «Личный блокнот дизайнера».`
+        },
+        en: {
+          theory: `Core rules and engineering standards for "${title}" (${modTitle}). Covers ergonomic clearances in millimeters, building regulations, material tolerances, and common beginner pitfalls in residential interiors.`,
+          example: `Studio case study on our 5.20m × 4.00m room: verifying 750–900 mm clear walkways, door swing arcs, layered lighting at 2700–4000K (CRI > 90), and balanced 60/30/10 color distribution.`,
+          homework: `Homework assignment: draft a 5-point verification checklist for "${title}", test the layout in the 2D/3D Planner tab, and save your observations in the Personal Notes Scratchpad.`
+        },
+        zh: {
+          theory: `“${title}”（${modTitle}）的核心规范与设计原则。系统讲解毫米级人体工学净距、建筑改造红线、材料收口公差以及住宅设计中的常见误区。`,
+          example: `以 5.20m × 4.00m 房间为例进行工作室拆解：核查 750–900 mm 通行净宽、门扇开启弧线、2700–4000K（CRI > 90）照明层次与 60/30/10 色彩比例。`,
+          homework: `课后实践：围绕“${title}”整理 5 条检查清单，在“2D / 3D 规划器”中验证平面与立体效果，并将总结记录到个人笔记中。`
+        },
+        es: {
+          theory: `Estándares y normas esenciales de «${title}» (${modTitle}). Analizamos cotas ergonómicas en milímetros, normativa de obra, tolerancias de materiales y errores frecuentes en vivienda.`,
+          example: `Caso práctico en la sala de 5.20m × 4.00m: comprobamos pasos libres de 750–900 mm, giros de puertas, iluminación 2700–4000K (CRI > 90) y equilibrio cromático 60/30/10.`,
+          homework: `Tarea práctica: redacta una lista de 5 puntos de control sobre «${title}», pruébala en el Planificador 2D/3D y guarda tus conclusiones en el Bloc de Notas.`
+        },
+        ar: {
+          theory: `المعايير والقواعد الأساسية لموضوع «${title}» (${modTitle}). نغطي الأبعاد المريحة بالمليمتر، وقيود البناء، وتفاصيل المواد، والأخطاء الشائعة في التصميم السكني.`,
+          example: `دراسة حالة على غرفة 5.20م × 4.00م: التحقق من ممرات حركة 750–900 مم، وأقواس فتح الأبواب، وإضاءة 2700–4000K (CRI > 90)، وتوازن الألوان 60/30/10.`,
+          homework: `الواجب العملي: أعدّ قائمة تحقق من 5 نقاط حول «${title}»، واختبرها في مخطط 2D / 3D، وسجّل ملاحظاتك في دفتر الملاحظات الشخصي.`
+        },
+        fr: {
+          theory: `Normes et règles essentielles pour « ${title} » (${modTitle}). Étude des cotes ergonomiques en millimètres, contraintes techniques, tolérances de pose et erreurs fréquentes en résidentiel.`,
+          example: `Étude de cas sur la pièce de 5,20m × 4,00m : vérification des passages de 750–900 mm, débattements de portes, éclairage 2700–4000K (CRI > 90) et équilibre 60/30/10.`,
+          homework: `Devoir pratique : rédigez une check-list de 5 points sur « ${title} », testez votre agencement dans le Planificateur 2D/3D et notez vos observations dans le Carnet.`
+        },
+        tg: {
+          theory: `Меъёрҳо ва қоидаҳои асосии мавзӯи «${title}» (${modTitle}). Андозаҳои эргономикӣ бо миллиметр, маҳдудиятҳои сохтмонӣ ва хатогиҳои маъмули навомӯзонро баррасӣ мекунем.`,
+          example: `Таҳлили амалӣ дар ҳуҷраи 5.20м × 4.00м: санҷиши гузаргоҳҳои 750–900 мм, камони кушодашавии дар, равшании 2700–4000K (CRI > 90) ва таносуби рангии 60/30/10.`,
+          homework: `Вазифаи хонагӣ: рӯйхати санҷишии 5-бандӣ оид ба «${title}» тартиб диҳед, дар Нақшакашии 2D/3D санҷед ва хулосаро дар Дафтарчаи шахсӣ сабт кунед.`
+        }
+      };
+
+      return {
+        day,
+        moduleId: mod.id,
+        moduleTitle: modTitle,
+        title,
+        duration,
+        theory: copy[l].theory,
+        example: copy[l].example,
+        homework: copy[l].homework
+      };
+    }
+
+    /* ========================================================================
+       4. 7 CORE DISCIPLINES & 4 LEARNING STAGES (ALL 7 LANGUAGES)
+       ======================================================================== */
+    const FOUR_STAGES = {
+      ru: [
+        { badge: "Этап 1 · Дни 1–16", title: "База и логика пространства", desc: "Брифинг заказчика, сценарии жизни, точные замеры, антропометрия Нойферта, зонирование и законы перепланировки." },
+        { badge: "Этап 2 · Дни 17–32", title: "Визуал, стиль, цвет и свет", desc: "Композиция, правило 60/30/10, исторические и современные стили, физика света (лм, лк, K, CRI) и электрика." },
+        { badge: "Этап 3 · Дни 33–53", title: "Материалы, инженерия и чертежи", desc: "Отделочные материалы, узлы примыканий, текстиль, ОВиК, сантехника, шумоизоляция и альбом чертежей ArchiCAD/Revit." },
+        { badge: "Этап 4 · Дни 54–60", title: "3D-подача, смета и диплом", desc: "Моделирование в SketchUp, рендер, ведомость комплектации, смета ремонта, авторский надзор и защита портфолио." }
+      ],
+      en: [
+        { badge: "Stage 1 · Days 1–16", title: "Space Logic & Ergonomics", desc: "Client briefing, daily scenarios, site measurements, Neufert anthropometry, zoning, and renovation codes." },
+        { badge: "Stage 2 · Days 17–32", title: "Visuals, Style, Color & Lighting", desc: "Composition, 60/30/10 palette rule, historical & modern styles, lighting physics (lm, lx, K, CRI), and electrical layouts." },
+        { badge: "Stage 3 · Days 33–53", title: "Materials, MEP & Working Drawings", desc: "Finishes, flush junctions, textiles, HVAC, plumbing, acoustics, and full ArchiCAD/Revit construction drawing sets." },
+        { badge: "Stage 4 · Days 54–60", title: "3D Visualization, Budget & Diploma", desc: "SketchUp 3D modeling, rendering, FF&E procurement schedules, cost estimation, site supervision, and portfolio defense." }
+      ],
+      zh: [
+        { badge: "阶段 1 · 第 1–16 天", title: "空间逻辑与人体工学", desc: "客户简报、生活动线、精准量房、诺伊费特人体尺度、功能分区与改造法规。" },
+        { badge: "阶段 2 · 第 17–32 天", title: "视觉构图、风格、色彩与照明", desc: "空间构图、60/30/10 配色法则、古典与现代风格、照明物理（lm、lx、K、CRI）及强弱电。" },
+        { badge: "阶段 3 · 第 33–53 天", title: "材料工艺、机电工程与施工图", desc: "饰面选材、无压条收口节点、软装织物、暖通给排水、声学隔音及 ArchiCAD/Revit 施工图。" },
+        { badge: "阶段 4 · 第 54–60 天", title: "三维表现、预算控制与毕业设计", desc: "SketchUp 建模渲染、物料采购清单、预算管控、现场巡检与作品集答辩。" }
+      ],
+      es: [
+        { badge: "Etapa 1 · Días 1–16", title: "Base y Lógica del Espacio", desc: "Briefing del cliente, escenarios de vida, mediciones, antropometría Neufert, zonificación y normas de reforma." },
+        { badge: "Etapa 2 · Días 17–32", title: "Visual, Estilo, Color e Iluminación", desc: "Composición, regla 60/30/10, estilos históricos y actuales, física de la luz (lm, lx, K, CRI) y electricidad." },
+        { badge: "Etapa 3 · Días 33–53", title: "Materiales, Ingeniería y Planos", desc: "Acabados, encuentros enrasados, textiles, climatización, fontanería, acústica y planos ArchiCAD/Revit." },
+        { badge: "Etapa 4 · Días 54–60", title: "3D, Presupuesto y Proyecto Final", desc: "Modelado en SketchUp, renderizado, compras FF&E, presupuesto de obra, dirección facultativa y portafolio." }
+      ],
+      ar: [
+        { badge: "المرحلة 1 · الأيام 1–16", title: "منطق الفراغ وبيئة العمل", desc: "موجز العميل، سيناريوهات الحياة، القياس الدقيق، أنثروبومتري نويفرت، التقسيم وقوانين التعديل." },
+        { badge: "المرحلة 2 · الأيام 17–32", title: "التكوين والأسلوب واللون والإضاءة", desc: "التكوين، قاعدة 60/30/10، الأنماط التاريخية والحديثة، فيزياء الإضاءة (lm, lx, K, CRI) والكهرباء." },
+        { badge: "المرحلة 3 · الأيام 33–53", title: "المواد والهندسة والمخططات التنفيذية", desc: "التشطيبات، تفاصيل الالتقاء، المنسوجات، التكييف والسباكة والصوتيات ومخططات ArchiCAD/Revit." },
+        { badge: "المرحلة 4 · الأيام 54–60", title: "العرض ثلاثي الأبعاد والميزانية والتخرج", desc: "النمذجة في SketchUp، الرندر، جداول التوريد، الميزانية، الإشراف الهندسي وملف الأعمال." }
+      ],
+      fr: [
+        { badge: "Étape 1 · Jours 1–16", title: "Logique Spatiale & Ergonomie", desc: "Brief client, scénarios de vie, relevé précis, anthropométrie Neufert, zonage et règles de rénovation." },
+        { badge: "Étape 2 · Jours 17–32", title: "Visuel, Style, Couleur & Lumière", desc: "Composition, règle 60/30/10, styles historiques et modernes, physique de la lumière (lm, lx, K, CRI) et électricité." },
+        { badge: "Étape 3 · Jours 33–53", title: "Matériaux, Technique & Plans", desc: "Finitions, jonctions affleurantes, textiles, CVC, plomberie, acoustique et plans ArchiCAD/Revit." },
+        { badge: "Étape 4 · Jours 54–60", title: "Rendu 3D, Budget & Diplôme", desc: "Modélisation SketchUp, rendu, approvisionnement FF&E, budget travaux, suivi de chantier et portfolio." }
+      ],
+      tg: [
+        { badge: "Марҳилаи 1 · Рӯзҳои 1–16", title: "Асос ва мантиқи фазо", desc: "Брифи фармоишгар, сенарияҳои зиндагӣ, андозагирии дақиқ, антропометрияи Нойферт ва қонунҳои таҷдид." },
+        { badge: "Марҳилаи 2 · Рӯзҳои 17–32", title: "Визуал, услуб, ранг ва рӯшноӣ", desc: "Композитсия, қоидаи 60/30/10, услубҳои таърихӣ ва муосир, физикаи рӯшноӣ (лм, лк, K, CRI) ва барқ." },
+        { badge: "Марҳилаи 3 · Рӯзҳои 33–53", title: "Масолеҳ, муҳандисӣ ва нақшаҳо", desc: "Масолеҳи ороишӣ, пайвандҳо, нассоҷӣ, вентилятсия, сантехника, акустика ва нақшаҳои ArchiCAD/Revit." },
+        { badge: "Марҳилаи 4 · Рӯзҳои 54–60", title: "Пешниҳоди 3D, смета ва диплом", desc: "Моделсозӣ дар SketchUp, рендер, таъминот, сметаи таъмир, назорати муаллифӣ ва портфолио." }
+      ]
+    };
+
+    const SEVEN_DISCIPLINES = {
+      ru: [
+        { num: "01", title: "Композиция и цвет", desc: "Пропорции, баланс, ритм, визуальные акценты и колористика (60/30/10)." },
+        { num: "02", title: "Эргономика и планировка", desc: "Удобные проходы, сценарии жизни людей и зонирование помещений." },
+        { num: "03", title: "Стили и насмотренность", desc: "Классика, минимализм, сканди, лофт, арт-деко, джапанди и анализ проектов." },
+        { num: "04", title: "Светодизайн", desc: "Естественный и искусственный свет, люксы, Кельвины, CRI и работа с тенями." },
+        { num: "05", title: "Чертежи и нормы", desc: "Обмерные, монтажные планы, развёртки стен, электрика, сантехника и СНиП." },
+        { num: "06", title: "Материаловедение", desc: "Свойства дерева, камня, металла, стекла, керамики и стыковка покрытий." },
+        { num: "07", title: "Декор и 3D-инструменты", desc: "Подбор мебели, текстиля, скетчинг, ArchiCAD/Revit и визуализация в SketchUp." }
+      ],
+      en: [
+        { num: "01", title: "Composition & Color", desc: "Proportions, balance, rhythm, focal points, and 60/30/10 color harmony." },
+        { num: "02", title: "Ergonomics & Planning", desc: "Comfortable clearances, human daily routines, and functional space zoning." },
+        { num: "03", title: "Styles & Visual Literacy", desc: "Classic, minimalism, Scandi, loft, Art Deco, Japandi, and case analysis." },
+        { num: "04", title: "Lighting Design", desc: "Daylight and artificial layers, lux, Kelvin, CRI > 90, and shadow modeling." },
+        { num: "05", title: "Drawings & Codes", desc: "Survey, partition, electrical, plumbing plans, wall elevations, and regulations." },
+        { num: "06", title: "Material Science", desc: "Wood, stone, metal, glass, porcelain durability, and flush floor transitions." },
+        { num: "07", title: "Styling & 3D Tools", desc: "Furniture & textile sourcing, sketching, ArchiCAD/Revit, and SketchUp 3D." }
+      ],
+      zh: [
+        { num: "01", title: "空间构图与色彩", desc: "比例、均衡、韵律、视觉焦点与 60/30/10 色彩搭配。" },
+        { num: "02", title: "人体工学与平面规划", desc: "舒适通道尺度、居住生活动线与公私功能分区。" },
+        { num: "03", title: "室内风格与审美积累", desc: "古典、极简、北欧、工业风、装饰艺术、侘寂与案例拆解。" },
+        { num: "04", title: "照明光影设计", desc: "自然光与人工照明层次、照度 lx、色温 K、显色 CRI 与光影层次。" },
+        { num: "05", title: "施工图纸与建筑规范", desc: "测绘图、拆改砌筑、水电定位、墙面立面图与改造法规。" },
+        { num: "06", title: "材料科学与饰面工艺", desc: "木材、石材、金属、玻璃、瓷砖性能及地面无缝收口。" },
+        { num: "07", title: "软装陈设与三维工具", desc: "家具与织物选品、手绘草图、ArchiCAD/Revit 与 SketchUp 建模。" }
+      ],
+      es: [
+        { num: "01", title: "Composición y Color", desc: "Proporciones, equilibrio, ritmo, puntos focales y armonía 60/30/10." },
+        { num: "02", title: "Ergonomía y Distribución", desc: "Pasos cómodos, rutinas diarias y zonificación funcional." },
+        { num: "03", title: "Estilos y Cultura Visual", desc: "Clásico, minimalismo, nórdico, loft, art déco, Japandi y análisis." },
+        { num: "04", title: "Diseño de Iluminación", desc: "Luz natural y artificial, lux, Kelvin, CRI > 90 y juego de sombras." },
+        { num: "05", title: "Planos y Normativa", desc: "Levantamiento, tabiquería, electricidad, fontanería y alzados." },
+        { num: "06", title: "Ciencia de Materiales", desc: "Madera, piedra, metal, vidrio, cerámica y encuentros enrasados." },
+        { num: "07", title: "Decoración y Herramientas 3D", desc: "Mobiliario, textiles, bocetos, ArchiCAD/Revit y SketchUp 3D." }
+      ],
+      ar: [
+        { num: "01", title: "التكوين والألوان", desc: "النسب والتوازن والإيقاع ونقاط التركيز وتناغم الألوان 60/30/10." },
+        { num: "02", title: "بيئة العمل والتخطيط", desc: "ممرات الحركة المريحة وسيناريوهات الحياة وتقسيم الفراغات." },
+        { num: "03", title: "الأنماط والتغذية البصرية", desc: "الكلاسيكي والبساطة والاسكندنافي واللوفت والآرت ديكو واليابندي." },
+        { num: "04", title: "تصميم الإضاءة", desc: "الإضاءة الطبيعية والصناعية واللوكس والكلفن وCRI وتشكيل الظلال." },
+        { num: "05", title: "المخططات والأنظمة", desc: "مخططات القياس والقواطع والكهرباء والسباكة وواجهات الجدران." },
+        { num: "06", title: "علم المواد والتشطيب", desc: "خصائص الخشب والحجر والمعدن والزجاج والسيراميك وتفاصيل الالتقاء." },
+        { num: "07", title: "التأثيث وأدوات 3D", desc: "اختيار الأثاث والمنسوجات والرسم الحر وArchiCAD/Revit وSketchUp." }
+      ],
+      fr: [
+        { num: "01", title: "Composition & Couleur", desc: "Proportions, équilibre, rythme, points focaux et harmonie 60/30/10." },
+        { num: "02", title: "Ergonomie & Agencement", desc: "Passages fluides, scénarios de vie et zonage fonctionnel." },
+        { num: "03", title: "Styles & Culture Visuelle", desc: "Classique, minimalisme, scandinave, loft, art déco, Japandi et analyse." },
+        { num: "04", title: "Éclairagisme", desc: "Lumière naturelle et artificielle, lux, Kelvin, CRI > 90 et ombres." },
+        { num: "05", title: "Plans & Réglementation", desc: "Relevés, cloisons, électricité, plomberie, élévations et normes." },
+        { num: "06", title: "Matériaux & Finitions", desc: "Bois, pierre, métal, verre, céramique et jonctions affleurantes." },
+        { num: "07", title: "Décoration & Outils 3D", desc: "Mobilier, textiles, croquis, ArchiCAD/Revit et SketchUp 3D." }
+      ],
+      tg: [
+        { num: "01", title: "Композитсия ва ранг", desc: "Таносуб, мувозинат, маром, нуқтаҳои тамаркуз ва колористикаи 60/30/10." },
+        { num: "02", title: "Эргономика ва нақшакашӣ", desc: "Гузаргоҳҳои бароҳат, сенарияҳои зиндагӣ ва минтақабандии ҳуҷраҳо." },
+        { num: "03", title: "Услубҳо ва биниши касбӣ", desc: "Классика, минимализм, сканди, лофт, арт-деко, ҷапандӣ ва таҳлили лоиҳаҳо." },
+        { num: "04", title: "Тарроҳии рӯшноӣ", desc: "Нури табиӣ ва сунъӣ, люкс, Келвин, CRI > 90 ва кор бо сояҳо." },
+        { num: "05", title: "Нақшаҳо ва меъёрҳо", desc: "Нақшаҳои ченак, деворҳо, намудҳои девор, барқ, сантехника ва СНиП." },
+        { num: "06", title: "Масолеҳшиносӣ", desc: "Хусусиятҳои чӯб, санг, металл, шиша, сафол ва пайвасти рӯйпӯшҳо." },
+        { num: "07", title: "Декор ва абзорҳои 3D", desc: "Интихоби мебел, нассоҷӣ, скетчинг, ArchiCAD/Revit ва SketchUp 3D." }
+      ]
+    };
+
+    /* ========================================================================
+       5. 8 COLOR THEMES & 12 FURNITURE ITEMS (TRANSLATED IN ALL 7 LANGUAGES)
+       ======================================================================== */
+    const THEMES_LIST = [
+      { id: "violet-dark", swatch: "#8b5cf6", bg: "#120f1d", names: { ru: "Violet Dark", en: "Violet Dark", zh: "暗夜紫罗兰", es: "Violeta Oscuro", ar: "بنفسجي داكن", fr: "Violet Sombre", tg: "Бунафши торик" } },
+      { id: "midnight-blue", swatch: "#38bdf8", bg: "#0b1120", names: { ru: "Midnight Blue", en: "Midnight Blue", zh: "午夜深蓝", es: "Azul Medianoche", ar: "أزرق منتصف الليل", fr: "Bleu Minuit", tg: "Кабуди нимашаб" } },
+      { id: "emerald-forest", swatch: "#10b981", bg: "#0b1612", names: { ru: "Emerald Forest", en: "Emerald Forest", zh: "翡翠森林", es: "Bosque Esmeralda", ar: "غابة زمردية", fr: "Forêt Émeraude", tg: "Бешаи зумуррад" } },
+      { id: "warm-sand", swatch: "#b86b35", bg: "#f6f2ec", names: { ru: "Warm Sand Light", en: "Warm Sand Light", zh: "暖沙日光", es: "Arena Cálida", ar: "رمل دافئ فاتح", fr: "Sable Chaud Clair", tg: "Реги гарми равшан" } },
+      { id: "rose-quartz", swatch: "#be185d", bg: "#fdf2f4", names: { ru: "Rose Quartz", en: "Rose Quartz", zh: "蔷薇石英", es: "Cuarzo Rosa", ar: "كوارتز وردي", fr: "Quartz Rose", tg: "Кварси гулобӣ" } },
+      { id: "mocha-espresso", swatch: "#d9825b", bg: "#17120f", names: { ru: "Mocha Espresso", en: "Mocha Espresso", zh: "摩卡浓缩", es: "Moka Expreso", ar: "موكا إسبريسو", fr: "Moka Expresso", tg: "Мокко эспрессо" } },
+      { id: "nordic-snow", swatch: "#0284c7", bg: "#f1f5f9", names: { ru: "Nordic Snow Light", en: "Nordic Snow Light", zh: "北欧雪白", es: "Nieve Nórdica", ar: "ثلج شمالي فاتح", fr: "Neige Nordique", tg: "Барфи шимолӣ" } },
+      { id: "cyberpunk-neon", swatch: "#ec4899", bg: "#090910", names: { ru: "Cyberpunk Neon", en: "Cyberpunk Neon", zh: "赛博霓虹", es: "Neón Cyberpunk", ar: "نيون سايبربانك", fr: "Néon Cyberpunk", tg: "Неони киберпанк" } }
+    ];
+
+    const FURNITURE_12 = [
+      { type: "sofa", w: 2.2, d: 0.95, h: 0.85, color: "#8c6246", top: "#a97b5b", names: { ru: "Диван", en: "Sofa", zh: "沙发", es: "Sofá", ar: "أريكة", fr: "Canapé", tg: "Диван" } },
+      { type: "bed", w: 1.8, d: 2.0, h: 0.65, color: "#d6cfc2", top: "#ebe5da", names: { ru: "Кровать", en: "Bed", zh: "床", es: "Cama", ar: "سرير", fr: "Lit", tg: "Кат" } },
+      { type: "dining_table", w: 1.8, d: 0.95, h: 0.75, color: "#9c6b43", top: "#bd8658", names: { ru: "Обеденный стол", en: "Dining Table", zh: "餐桌", es: "Mesa Comedor", ar: "طاولة طعام", fr: "Table à Manger", tg: "Мизи хӯрокхӯрӣ" } },
+      { type: "chair", w: 0.55, d: 0.55, h: 0.82, color: "#6e4f38", top: "#8f6a4d", names: { ru: "Стул", en: "Chair", zh: "椅子", es: "Silla", ar: "كرسي", fr: "Chaise", tg: "Курсӣ" } },
+      { type: "armchair", w: 0.85, d: 0.85, h: 0.85, color: "#b56b45", top: "#d1845c", names: { ru: "Кресло", en: "Armchair", zh: "扶手椅", es: "Sillón", ar: "كرسي بذراعين", fr: "Fauteuil", tg: "Кресло" } },
+      { type: "wardrobe", w: 1.6, d: 0.65, h: 2.15, color: "#dfd8cc", top: "#f0ebe1", names: { ru: "Шкаф", en: "Wardrobe", zh: "衣柜", es: "Armario", ar: "خزانة", fr: "Armoire", tg: "Шкаф" } },
+      { type: "tv_console", w: 1.8, d: 0.45, h: 0.55, color: "#4a4642", top: "#6b655f", names: { ru: "ТВ-тумба", en: "TV Console", zh: "电视柜", es: "Mueble TV", ar: "وحدة تلفاز", fr: "Meuble TV", tg: "Тумбаи ТВ" } },
+      { type: "rug", w: 2.4, d: 1.7, h: 0.03, color: "#dfd5c5", top: "#e8dfd0", names: { ru: "Ковёр", en: "Rug", zh: "地毯", es: "Alfombra", ar: "سجادة", fr: "Tapis", tg: "Қолин" } },
+      { type: "floor_lamp", w: 0.45, d: 0.45, h: 1.65, color: "#c99e32", top: "#fff2b2", names: { ru: "Торшер", en: "Floor Lamp", zh: "落地灯", es: "Lámpara Pie", ar: "مصباح أرضي", fr: "Lampadaire", tg: "Чароғи истода" } },
+      { type: "plant", w: 0.55, d: 0.55, h: 1.25, color: "#3b7a57", top: "#5ca67c", names: { ru: "Растение", en: "Plant", zh: "绿植", es: "Planta", ar: "نبتة", fr: "Plante", tg: "Растанӣ" } },
+      { type: "kitchen_island", w: 2.0, d: 0.9, h: 0.9, color: "#384654", top: "#dce2e8", names: { ru: "Кухонный остров", en: "Kitchen Island", zh: "厨房岛台", es: "Isla Cocina", ar: "جزيرة مطبخ", fr: "Îlot Cuisine", tg: "Ҷазираи ошхона" } },
+      { type: "bathtub", w: 1.7, d: 0.8, h: 0.6, color: "#e5ecf2", top: "#ffffff", names: { ru: "Ванна", en: "Bathtub", zh: "浴缸", es: "Bañera", ar: "حوض استحمام", fr: "Baignoire", tg: "Ванна" } }
+    ];
+
+    /* ========================================================================
+       6. OFFLINE AI DESIGN MENTOR (DYNAMICALLY SWITCHES WITH LANGUAGE)
+       ======================================================================== */
+    const MENTOR_TOPICS = [
+      { key: "ergo", labels: { ru: "Эргономика и проходы", en: "Ergonomics & Clearances", zh: "人体工学与净距", es: "Ergonomía y Pasos", ar: "بيئة العمل والممرات", fr: "Ergonomie & Passages", tg: "Эргономика ва гузаргоҳҳо" } },
+      { key: "light", labels: { ru: "Свет: лм, лк, K, CRI", en: "Light: lm, lx, K, CRI", zh: "照明：lm, lx, K, CRI", es: "Luz: lm, lx, K, CRI", ar: "الإضاءة: lm, lx, K, CRI", fr: "Lumière : lm, lx, K, CRI", tg: "Рӯшноӣ: лм, лк, K, CRI" } },
+      { key: "color", labels: { ru: "Правило 60/30/10", en: "60/30/10 Color Rule", zh: "60/30/10 配色法则", es: "Regla 60/30/10", ar: "قاعدة 60/30/10", fr: "Règle 60/30/10", tg: "Қоидаи 60/30/10" } },
+      { key: "build", labels: { ru: "Этапы ремонта", en: "Renovation Sequence", zh: "装修施工顺序", es: "Secuencia de Obra", ar: "مراحل التنفيذ", fr: "Ordre des Travaux", tg: "Марҳилаҳои таъмир" } }
+    ];
+
+    function detectMentorTopic(text) {
+      const q = (text || "").toLowerCase();
+      if (/light|свет|люкс|люмен|кельвин|cri|照明|色温|luz|إضاءة|كلفن|lumière|равшанӣ/i.test(q)) return "light";
+      if (/60\/30\/10|color|цвет|палитр|色彩|配色|color|لون|couleur|ранг/i.test(q)) return "color";
+      if (/build|reno|этап|ремонт|строй|施工|顺序|reforma|obra|مراحل|تنفيذ|chantier|таъмир/i.test(q)) return "build";
+      return "ergo";
+    }
+
+    function getMentorAnswer(topicKey, lang) {
+      const l = LANGS.includes(lang) ? lang : "ru";
+      const bank = {
+        ergo: {
+          ru: "Базовые нормы эргономики (по Нойферту): минимальный проход для одного человека — 750–800 мм, для двоих — от 1000–1200 мм; между рядами кухни — минимум 1200 мм; проходы по бокам кровати — от 700 мм; от центра унитаза до стены — минимум 350–400 мм.",
+          en: "Core ergonomic standards (Neufert): single-person walkway 750–800 mm, two-person corridor 1000–1200 mm; parallel kitchen aisle at least 1200 mm; bed side clearances ≥ 700 mm; toilet centerline to wall ≥ 350–400 mm.",
+          zh: "核心人体工学标准（诺伊费特）：单人通道 750–800 mm，双人通道 1000–1200 mm；双排厨房过道至少 1200 mm；床侧过道 ≥ 700 mm；马桶中心距墙 ≥ 350–400 mm。",
+          es: "Normas básicas de ergonomía (Neufert): paso individual 750–800 mm, pasillo doble 1000–1200 mm; paso entre frentes de cocina ≥ 1200 mm; lados de cama ≥ 700 mm; eje de inodoro a pared ≥ 350–400 mm.",
+          ar: "معايير بيئة العمل الأساسية (نويفرت): ممر الشخص الواحد 750–800 مم، ممر لشخصين 1000–1200 مم؛ ممر المطبخ المتوازي 1200 مم على الأقل؛ جوانب السرير ≥ 700 مم؛ محور المرحاض عن الجدار ≥ 350–400 مم.",
+          fr: "Normes ergonomiques clés (Neufert) : passage individuel 750–800 mm, couloir double 1000–1200 mm ; allée de cuisine ≥ 1200 mm ; côtés du lit ≥ 700 mm ; axe WC au mur ≥ 350–400 mm.",
+          tg: "Меъёрҳои асосии эргономика (Нойферт): гузаргоҳ барои як нафар 750–800 мм, барои ду нафар 1000–1200 мм; байни қаторҳои ошхона ҳадди ақал 1200 мм; канори кат ≥ 700 мм; маркази унитаз то девор ≥ 350–400 мм."
+        },
+        light: {
+          ru: "Формула света: Люмены = Площадь (м²) × Норма Люкс × 1.3. Нормы: спальня — 150 лк, гостиная и ванная — 200 лк, кухня и кабинет — 300 лк. Температура: 2700–3000K (тёплый вечерний), 4000K (нейтральный рабочий). Индекс цветопередачи CRI должен быть > 90.",
+          en: "Lighting formula: Lumens = Area (m²) × Target Lux × 1.3. Standards: bedroom 150 lx, living & bath 200 lx, kitchen & office 300 lx. Color temperature: 2700–3000K warm, 4000K neutral task light. Always specify CRI > 90.",
+          zh: "照明计算公式：流明 = 面积(m²) × 照度标准(lx) × 1.3。标准：卧室 150 lx，客厅与卫浴 200 lx，厨房与书房 300 lx。色温：2700–3000K 暖光，4000K 中性工作光，显色指数 CRI > 90。",
+          es: "Fórmula lumínica: Lúmenes = Área (m²) × Lux × 1.3. Normas: dormitorio 150 lx, salón y baño 200 lx, cocina y estudio 300 lx. Temperatura: 2700–3000K cálida, 4000K neutra. Exige siempre CRI > 90.",
+          ar: "معادلة الإضاءة: اللومن = المساحة (م²) × اللوكس المطلوب × 1.3. المعايير: غرفة النوم 150 لوكس، المعيشة والحمام 200 لوكس، المطبخ والمكتب 300 لوكس. درجة الحرارة: 2700–3000K دافئ و4000K محايد مع CRI > 90.",
+          fr: "Formule d'éclairage : Lumens = Surface (m²) × Lux cible × 1,3. Normes : chambre 150 lx, séjour et bain 200 lx, cuisine et bureau 300 lx. Température : 2700–3000K chaud, 4000K neutre, avec IRC/CRI > 90.",
+          tg: "Формулаи равшанӣ: Люмен = Масоҳат (м²) × Меъёри Люкс × 1.3. Меъёрҳо: хобгоҳ 150 лк, меҳмонхона ва ҳаммом 200 лк, ошхона ва кабинет 300 лк. Ҳарорат: 2700–3000K гарм, 4000K бетараф ва CRI > 90."
+        },
+        color: {
+          ru: "Правило 60/30/10: 60% — спокойный фоновый цвет (стены, пол, крупные шкафы), 30% — дополнительный цвет (диван, шторы, ковёр, фасады), 10% — выразительные акценты (подушки, вазы, картины), которые легко обновить.",
+          en: "The 60/30/10 rule: 60% calm dominant background (walls, flooring, tall cabinetry), 30% secondary tone (sofa, curtains, rug, kitchen fronts), and 10% bold accents (cushions, art, ceramics) that are easy to refresh.",
+          zh: "60/30/10 配色法则：60% 柔和主背景色（墙面、地面、高柜），30% 次要配色（沙发、窗帘、地毯、橱柜门板），10% 点缀亮色（抱枕、挂画、花器），便于日后灵活调整。",
+          es: "Regla 60/30/10: 60% color base dominante (muros, suelos, armarios), 30% color secundario (sofá, cortinas, alfombra) y 10% acentos (cojines, cuadros, objetos) fáciles de renovar.",
+          ar: "قاعدة 60/30/10: 60% لون أساسي هادئ (الجدران والأرضية والخزائن الكبيرة)، 30% لون ثانوي (الأريكة والستائر والسجاد)، و10% لمسات جريئة (الوسائد واللوحات) يسهل تجديدها.",
+          fr: "Règle 60/30/10 : 60 % teinte dominante calme (murs, sols, grands rangements), 30 % teinte secondaire (canapé, rideaux, tapis) et 10 % accents (coussins, art, objets) faciles à renouveler.",
+          tg: "Қоидаи 60/30/10: 60% ранги асосии ором (деворҳо, фарш, ҷевонҳои калон), 30% ранги иловагӣ (диван, пардаҳо, қолин) ва 10% таъкидҳои равшан (болиштҳо, расмҳо)."
+        },
+        build: {
+          ru: "Строгий порядок ремонта: 1) демонтаж → 2) возведение стен → 3) черновая сантехника, электрика и трассы кондиционеров → 4) штукатурка → 5) стяжка и тёплый пол → 6) потолки ГКЛ → 7) плитка → 8) покраска/обои → 9) чистовой пол → 10) двери, розетки, свет, сантехника и мебель.",
+          en: "Strict renovation sequence: 1) demolition → 2) new partitions → 3) rough-in plumbing, electrical & AC lines → 4) wall plastering → 5) floor screed & underfloor heating → 6) drywall ceilings → 7) tiling → 8) paint/wallpaper → 9) wood/vinyl flooring → 10) doors, sockets, lights, fixtures & furniture.",
+          zh: "标准装修工序：1) 拆除 → 2) 新建隔墙 → 3) 水电开槽布管与空调铜管 → 4) 墙面找平抹灰 → 5) 地暖与地面找平 → 6) 石膏板吊顶 → 7) 铺贴瓷砖 → 8) 乳胶漆/墙布 → 9) 木地板安装 → 10) 木门、开关插座、灯具洁具与家具进场。",
+          es: "Orden estricto de obra: 1) demolición → 2) tabiquería → 3) fontanería, electricidad y clima empotrados → 4) enlucido → 5) solera y suelo radiante → 6) falsos techos → 7) alicatado → 8) pintura/papel → 9) pavimento final → 10) puertas, mecanismos, iluminación, sanitarios y mobiliario.",
+          ar: "التسلسل الصارم لأعمال الترميم: 1) الهدم ← 2) بناء القواطع ← 3) تأسيس السباكة والكهرباء والتكييف ← 4) اللياسة ← 5) الصبّة والتدفئة الأرضية ← 6) أسقف الجبس ← 7) البلاط ← 8) الدهان ← 9) الأرضيات النهائية ← 10) الأبواب والمفاتيح والإنارة والصحيات والأثاث.",
+          fr: "Ordre strict du chantier : 1) démolition → 2) cloisons → 3) réseaux plomberie, électricité et clim → 4) enduits → 5) chape et plancher chauffant → 6) faux-plafonds → 7) carrelage → 8) peinture/papier peint → 9) parquet/sol → 10) portes, appareillage, luminaires, sanitaires et mobilier.",
+          tg: "Тартиби қатъии таъмир: 1) вайронкунӣ → 2) сохтани деворҳо → 3) сантехника ва барқи аввалия → 4) андова → 5) стяжка ва фарши гарм → 6) шифтҳои ГКЛ → 7) плитка → 8) ранг/обой → 9) фарши ниҳоӣ → 10) дарҳо, васлакҳо, чароғҳо ва мебел."
+        }
+      };
+      return (bank[topicKey] && bank[topicKey][l]) || bank.ergo.en;
+    }
+
+    /* ========================================================================
+       7. LOCALSTORAGE STATE & PERSISTENCE
+       ======================================================================== */
+    const STORAGE_KEY = "designpath_academy_60_v2";
+
+    const INITIAL_ROOM_ITEMS = [
+      { uid: "f-1", type: "rug", x: 1.45, y: 1.35, rot: 0 },
+      { uid: "f-2", type: "sofa", x: 1.45, y: 1.05, rot: 0 },
+      { uid: "f-3", type: "tv_console", x: 1.45, y: 3.55, rot: 0 },
+      { uid: "f-4", type: "dining_table", x: 3.9, y: 1.35, rot: 0 },
+      { uid: "f-5", type: "chair", x: 3.5, y: 0.75, rot: 0 },
+      { uid: "f-6", type: "chair", x: 4.3, y: 0.75, rot: 0 },
+      { uid: "f-7", type: "plant", x: 4.75, y: 3.55, rot: 0 },
+      { uid: "f-8", type: "floor_lamp", x: 0.45, y: 0.55, rot: 0 }
+    ];
+
+    const DEFAULT_STATE = {
+      lang: "ru",
+      theme: "warm-sand",
+      activeTab: "curriculum",
+      completedDays: [],
+      moduleFilter: "all",
+      onlyUncompleted: false,
+      searchQuery: "",
+      notes: "",
+      pomodoro: {
+        remainingSec: 25 * 60,
+        running: false,
+        sessions: 0,
+        minutes: 0
+      },
+      mentorHistory: [],
+      planner: {
+        mode: "2d",
+        snap: true,
+        zoom: 1.0,
+        panX: 0,
+        panY: 0,
+        yaw: -0.54,
+        pitch: 0.56,
+        floor: "oak",
+        wall: "plaster",
+        selectedUid: "f-2",
+        items: JSON.parse(JSON.stringify(INITIAL_ROOM_ITEMS))
+      }
+    };
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          pomodoro: {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE.pomodoro)),
+            ...(parsed.pomodoro || {}),
+            running: false
+          },
+          planner: {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE.planner)),
+            ...(parsed.planner || {}),
+            items: Array.isArray(parsed.planner?.items) && parsed.planner.items.length
+              ? parsed.planner.items
+              : JSON.parse(JSON.stringify(INITIAL_ROOM_ITEMS))
+          }
+        };
+      } catch (err) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let appState = loadAppState();
+    let currentModalDay = null;
+    let pomoTimerId = null;
+    let toastTimerId = null;
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn("Storage write error:", err);
+      }
+    }
+
+    function tr(key) {
+      const dict = I18N[appState.lang] || I18N.ru;
+      return dict[key] || I18N.en[key] || key;
+    }
+
+    function notify(msg) {
+      const el = document.getElementById("studio-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimerId);
+      toastTimerId = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    /* ========================================================================
+       8. LANGUAGE & THEME SWITCHING (WITH AUTOMATIC RTL FOR ARABIC)
+       ======================================================================== */
+    function setLanguage(langCode) {
+      appState.lang = LANGS.includes(langCode) ? langCode : "ru";
+      document.documentElement.lang = appState.lang;
+      document.documentElement.dir = appState.lang === "ar" ? "rtl" : "ltr";
+
+      const sel = document.getElementById("lang-selector");
+      if (sel) sel.value = appState.lang;
+
+      // Header & Tabs
+      document.getElementById("ui-brand-title").textContent = tr("brandTitle");
+      document.getElementById("ui-brand-badge").textContent = tr("brandBadge");
+      document.getElementById("ui-brand-subtitle").textContent = tr("brandSubtitle");
+      document.getElementById("ui-progress-label").textContent = tr("progressLabel");
+      document.getElementById("tab-btn-curriculum").textContent = tr("tabCurriculum");
+      document.getElementById("tab-btn-topics").textContent = tr("tabTopics");
+      document.getElementById("tab-btn-planner").textContent = tr("tabPlanner");
+      document.getElementById("tab-btn-studio").textContent = tr("tabStudio");
+
+      // Curriculum Controls
+      document.getElementById("ui-curr-title").textContent = tr("currTitle");
+      document.getElementById("ui-curr-subtitle").textContent = tr("currSubtitle");
+      document.getElementById("curr-search-input").placeholder = tr("searchPlaceholder");
+      document.getElementById("curr-status-filter-btn").textContent = appState.onlyUncompleted
+        ? tr("filterAll")
+        : tr("filterUncompleted");
+
+      // Topics & 4 Stages
+      document.getElementById("ui-topics-heading").textContent = tr("topicsHeading");
+      document.getElementById("ui-topics-subheading").textContent = tr("topicsSubheading");
+      document.getElementById("ui-stages-section-title").textContent = tr("stagesSectionTitle");
+      document.getElementById("ui-disciplines-section-title").textContent = tr("disciplinesSectionTitle");
+
+      // Planner Controls
+      document.getElementById("ui-planner-title").textContent = tr("plannerTitle");
+      document.getElementById("ui-planner-subtitle").textContent = tr("plannerSubtitle");
+      document.getElementById("btn-mode-2d").textContent = tr("mode2d");
+      document.getElementById("btn-mode-3d").textContent = tr("mode3d");
+      document.getElementById("btn-snap-toggle").textContent = appState.planner.snap ? tr("snapOn") : tr("snapOff");
+      document.getElementById("ui-selected-label").textContent = tr("selectedLabel");
+      document.getElementById("btn-rotate-45").textContent = tr("rotate45");
+      document.getElementById("btn-duplicate").textContent = tr("duplicateBtn");
+      document.getElementById("btn-delete").textContent = tr("deleteBtn");
+      document.getElementById("btn-clear-room").textContent = tr("clearBtn");
+      document.getElementById("btn-export-png").textContent = tr("exportPng");
+      document.getElementById("ui-floor-label").textContent = tr("floorLabel");
+      document.getElementById("ui-wall-label").textContent = tr("wallLabel");
+      document.getElementById("ui-catalog-label").textContent = tr("catalogLabel");
+      document.getElementById("ui-canvas-tip-left").textContent = tr("tipLeft");
+      document.getElementById("ui-canvas-tip-right").textContent = tr("tipRight");
+
+      // Floor & Wall button labels
+      const floorDict = tr("floors");
+      document.querySelectorAll(".floor-mat-btn").forEach((b) => {
+        const k = b.getAttribute("data-floor");
+        if (floorDict[k]) b.textContent = floorDict[k];
+      });
+      const wallDict = tr("walls");
+      document.querySelectorAll(".wall-col-btn").forEach((b) => {
+        const k = b.getAttribute("data-wall");
+        const span = b.querySelector("span:last-child");
+        if (span && wallDict[k]) span.textContent = wallDict[k];
+      });
+
+      // Studio Dashboard & Mentor
+      document.getElementById("ui-stat-lessons").textContent = tr("statLessons");
+      document.getElementById("ui-stat-sessions").textContent = tr("statSessions");
+      document.getElementById("ui-stat-minutes").textContent = tr("statMinutes");
+      document.getElementById("ui-stat-theme").textContent = tr("statTheme");
+      document.getElementById("ui-pomo-heading").textContent = tr("pomoHeading");
+      document.getElementById("ui-pomo-desc").textContent = tr("pomoDesc");
+      document.getElementById("pomo-btn-start").textContent = tr("pomoStart");
+      document.getElementById("pomo-btn-pause").textContent = tr("pomoPause");
+      document.getElementById("pomo-btn-reset").textContent = tr("pomoReset");
+      document.getElementById("ui-themes-heading").textContent = tr("themesHeading");
+      document.getElementById("ui-themes-subheading").textContent = tr("themesSubheading");
+      document.getElementById("ui-notes-heading").textContent = tr("notesHeading");
+      document.getElementById("ui-notes-saved").textContent = tr("notesSaved");
+      document.getElementById("notes-scratchpad").placeholder = tr("notesPlaceholder");
+      document.getElementById("notes-btn-clear").textContent = tr("notesClear");
+      document.getElementById("ui-mentor-heading").textContent = tr("mentorHeading");
+      document.getElementById("ui-mentor-subheading").textContent = tr("mentorSubheading");
+      document.getElementById("mentor-chat-input").placeholder = tr("mentorPlaceholder");
+      document.getElementById("mentor-chat-send").textContent = tr("mentorSend");
+
+      // Modal Headings
+      document.getElementById("modal-lbl-theory").textContent = tr("modalTheory");
+      document.getElementById("modal-lbl-example").textContent = tr("modalExample");
+      document.getElementById("modal-lbl-homework").textContent = tr("modalHomework");
+      document.getElementById("modal-btn-prev").textContent = tr("prevBtn");
+      document.getElementById("modal-btn-next").textContent = tr("nextBtn");
+
+      // Re-render all dynamic views
+      populateModuleDropdown();
+      renderCurriculum();
+      renderTopicsAndStages();
+      renderFurnitureCatalog();
+      renderThemesGrid();
+      renderMentorChips();
+      renderMentorChat();
+      refreshStatsUI();
+      refreshSelectedReadout();
+      renderPlannerCanvas();
+
+      if (currentModalDay !== null) {
+        openLessonModal(currentModalDay);
+      }
+
+      saveAppState();
+    }
+
+    function setTheme(themeId) {
+      const found = THEMES_LIST.find((t) => t.id === themeId) || THEMES_LIST[3];
+      appState.theme = found.id;
+      document.documentElement.setAttribute("data-theme", found.id);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", found.swatch);
+      renderThemesGrid();
+      refreshStatsUI();
+      renderPlannerCanvas();
+      saveAppState();
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      ["curriculum", "topics", "planner", "studio"].forEach((id) => {
+        const panel = document.getElementById(`panel-${id}`);
+        const btn = document.getElementById(`tab-btn-${id}`);
+        if (panel) panel.classList.toggle("hidden", id !== tabId);
+        if (btn) {
+          btn.className = id === tabId
+            ? "nav-tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap btn-accent cursor-pointer"
+            : "nav-tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap btn-ghost cursor-pointer";
+        }
+      });
+      if (tabId === "planner") {
+        resizePlannerCanvas();
+      }
+      saveAppState();
+    }
+
+    function refreshStatsUI() {
+      const done = appState.completedDays.length;
+      document.getElementById("ui-progress-pill").textContent = `${done} / 60`;
+      document.getElementById("val-stat-lessons").textContent = `${done} / 60`;
+      document.getElementById("val-stat-sessions").textContent = String(appState.pomodoro.sessions);
+      document.getElementById("val-stat-minutes").textContent = `${appState.pomodoro.minutes} ${tr("durationSuffix")}`;
+      const thObj = THEMES_LIST.find((t) => t.id === appState.theme) || THEMES_LIST[3];
+      document.getElementById("val-stat-theme").textContent = thObj.names[appState.lang] || thObj.names.en;
+    }
+
+    /* ========================================================================
+       9. CURRICULUM RENDERING & LESSON DETAIL MODAL
+       ======================================================================== */
+    function populateModuleDropdown() {
+      const sel = document.getElementById("curr-module-select");
+      if (!sel) return;
+      const current = appState.moduleFilter;
+      sel.innerHTML = `<option value="all">${tr("allModules")}</option>`;
+      MODULES_DATA.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = String(m.id);
+        opt.textContent = m.titles[appState.lang] || m.titles.en;
+        sel.appendChild(opt);
+      });
+      sel.value = MODULES_DATA.some((m) => String(m.id) === String(current)) ? String(current) : "all";
+    }
+
+    function renderCurriculum() {
+      const container = document.getElementById("curriculum-modules-list");
+      if (!container) return;
+
+      const q = (appState.searchQuery || "").trim().toLowerCase();
+      container.innerHTML = "";
+
+      MODULES_DATA.forEach((mod) => {
+        if (appState.moduleFilter !== "all" && String(mod.id) !== String(appState.moduleFilter)) return;
+
+        const lessonsInMod = [];
+        for (let d = mod.days[0]; d <= mod.days[1]; d++) {
+          const item = getLessonData(d, appState.lang);
+          const isDone = appState.completedDays.includes(d);
+          if (appState.onlyUncompleted && isDone) continue;
+          if (q) {
+            const blob = `${item.day} ${item.title} ${item.theory} ${item.example}`.toLowerCase();
+            if (!blob.includes(q)) continue;
+          }
+          lessonsInMod.push(item);
+        }
+
+        if (lessonsInMod.length === 0) return;
+
+        const totalInMod = mod.days[1] - mod.days[0] + 1;
+        let doneInMod = 0;
+        for (let d = mod.days[0]; d <= mod.days[1]; d++) {
+          if (appState.completedDays.includes(d)) doneInMod++;
+        }
+
+        const modEl = document.createElement("div");
+        modEl.className = "studio-card p-4 sm:p-6 space-y-4";
+        modEl.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                ${tr("moduleLabel")} ${mod.id} · ${tr("dayLabel")} ${mod.days[0]}–${mod.days[1]}
+              </div>
+              <h3 class="text-base sm:text-lg font-bold mt-0.5">${mod.titles[appState.lang] || mod.titles.en}</h3>
+            </div>
+            <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)] self-start sm:self-center shrink-0">
+              ${doneInMod} / ${totalInMod} ${tr("doneBadge")}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            ${lessonsInMod.map((les) => {
+              const isDone = appState.completedDays.includes(les.day);
+              return `
+                <article class="studio-elevated p-4 flex flex-col justify-between gap-3 hover:border-[var(--accent)] transition-colors">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                        ${tr("dayLabel")} ${les.day}
+                      </span>
+                      <span class="text-[11px] font-medium text-[var(--text-subtle)]">
+                        ${les.duration} ${tr("durationSuffix")}
+                      </span>
+                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                        isDone
+                          ? "bg-[var(--success-soft)] text-[var(--success)]"
+                          : "bg-[var(--bg-surface-alt)] text-[var(--text-subtle)]"
+                      }">
+                        ${isDone ? tr("doneBadge") : tr("todoBadge")}
+                      </span>
+                    </div>
+                    <h4 class="text-sm font-bold leading-snug">${les.title}</h4>
+                  </div>
+                  <button
+                    type="button"
+                    data-lesson-day="${les.day}"
+                    class="w-full py-2 px-3 text-xs font-semibold ${isDone ? "btn-ghost" : "btn-accent"} cursor-pointer"
+                  >
+                    ${tr("openBtn")}
+                  </button>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `;
+        container.appendChild(modEl);
+      });
+
+      container.querySelectorAll("[data-lesson-day]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openLessonModal(Number(btn.getAttribute("data-lesson-day")));
+        });
+      });
+    }
+
+    function openLessonModal(day) {
+      const les = getLessonData(day, appState.lang);
+      currentModalDay = les.day;
+      const isDone = appState.completedDays.includes(les.day);
+
+      document.getElementById("modal-day-pill").textContent = `${tr("dayLabel")} ${les.day} / 60`;
+      document.getElementById("modal-duration-pill").textContent = `${les.duration} ${tr("durationSuffix")}`;
+      document.getElementById("modal-module-label").textContent = les.moduleTitle;
+      document.getElementById("modal-title-text").textContent = les.title;
+      document.getElementById("modal-body-theory").textContent = les.theory;
+      document.getElementById("modal-body-example").textContent = les.example;
+      document.getElementById("modal-body-homework").textContent = les.homework;
+
+      const toggleBtn = document.getElementById("modal-btn-toggle-done");
+      toggleBtn.textContent = isDone ? tr("markUndone") : tr("markDone");
+      toggleBtn.className = isDone
+        ? "px-4 py-2.5 text-sm font-semibold btn-ghost cursor-pointer"
+        : "px-4 py-2.5 text-sm font-semibold btn-accent cursor-pointer";
+
+      document.getElementById("modal-btn-prev").disabled = les.day <= 1;
+      document.getElementById("modal-btn-next").disabled = les.day >= 60;
+
+      const modal = document.getElementById("lesson-detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLessonModal() {
+      currentModalDay = null;
+      const modal = document.getElementById("lesson-detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function toggleDayCompletion(day) {
+      const pos = appState.completedDays.indexOf(day);
+      if (pos >= 0) {
+        appState.completedDays.splice(pos, 1);
+      } else {
+        appState.completedDays.push(day);
+        appState.completedDays.sort((a, b) => a - b);
+      }
+      saveAppState();
+      refreshStatsUI();
+      renderCurriculum();
+      if (currentModalDay === day) openLessonModal(day);
+      notify(tr("toastStatusUpdated"));
+    }
+
+    /* ========================================================================
+       10. CORE TOPICS (7) & 4 STAGES RENDERING
+       ======================================================================== */
+    function renderTopicsAndStages() {
+      const stagesWrap = document.getElementById("stages-container");
+      const discWrap = document.getElementById("disciplines-container");
+
+      const stages = FOUR_STAGES[appState.lang] || FOUR_STAGES.en;
+      const discs = SEVEN_DISCIPLINES[appState.lang] || SEVEN_DISCIPLINES.en;
+
+      stagesWrap.innerHTML = stages.map((st) => `
+        <div class="studio-card p-4 space-y-2">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] inline-block">
+            ${st.badge}
+          </span>
+          <h4 class="text-base font-bold">${st.title}</h4>
+          <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${st.desc}</p>
+        </div>
+      `).join("");
+
+      discWrap.innerHTML = discs.map((d) => `
+        <div class="studio-elevated p-4 space-y-1.5">
+          <div class="text-xs font-bold text-[var(--accent)]">${d.num}</div>
+          <h4 class="text-sm sm:text-base font-bold">${d.title}</h4>
+          <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">${d.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    /* ========================================================================
+       11. POMODORO, 8 THEMES, NOTES & OFFLINE AI MENTOR
+       ======================================================================== */
+    function formatMMSS(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function updatePomodoroDisplay() {
+      const txt = formatMMSS(appState.pomodoro.remainingSec);
+      document.getElementById("pomo-display").textContent = txt;
+      document.getElementById("ui-pomo-badge").textContent = txt;
+    }
+
+    function startPomodoroTimer() {
+      if (appState.pomodoro.running) return;
+      appState.pomodoro.running = true;
+      clearInterval(pomoTimerId);
+      pomoTimerId = setInterval(() => {
+        if (!appState.pomodoro.running) return;
+        if (appState.pomodoro.remainingSec > 1) {
+          appState.pomodoro.remainingSec -= 1;
+          updatePomodoroDisplay();
+        } else {
+          appState.pomodoro.running = false;
+          clearInterval(pomoTimerId);
+          appState.pomodoro.sessions += 1;
+          appState.pomodoro.minutes += 25;
+          appState.pomodoro.remainingSec = 25 * 60;
+          updatePomodoroDisplay();
+          refreshStatsUI();
+          saveAppState();
+          notify(tr("pomoFinished"));
+        }
+      }, 1000);
+    }
+
+    function pausePomodoroTimer() {
+      appState.pomodoro.running = false;
+      clearInterval(pomoTimerId);
+      saveAppState();
+    }
+
+    function resetPomodoroTimer() {
+      pausePomodoroTimer();
+      appState.pomodoro.remainingSec = 25 * 60;
+      updatePomodoroDisplay();
+      saveAppState();
+    }
+
+    function renderThemesGrid() {
+      const grid = document.getElementById("themes-selector-grid");
+      if (!grid) return;
+      grid.innerHTML = THEMES_LIST.map((th) => {
+        const active = appState.theme === th.id;
+        return `
+          <button
+            type="button"
+            data-select-theme="${th.id}"
+            class="flex items-center gap-2.5 p-2.5 rounded-xl text-left text-xs font-semibold cursor-pointer ${
+              active
+                ? "bg-[var(--accent-soft)] border-2 border-[var(--accent)] text-[var(--text-main)]"
+                : "bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[var(--border-strong)]"
+            }"
+          >
+            <span class="w-5 h-5 rounded-full shrink-0 border border-black/20" style="background: linear-gradient(135deg, ${th.bg} 48%, ${th.swatch} 52%);"></span>
+            <span class="truncate">${th.names[appState.lang] || th.names.en}</span>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-select-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => setTheme(btn.getAttribute("data-select-theme")));
+      });
+    }
+
+    function renderMentorChips() {
+      const wrap = document.getElementById("mentor-quick-chips");
+      if (!wrap) return;
+      wrap.innerHTML = MENTOR_TOPICS.map((tp) => `
+        <button
+          type="button"
+          data-topic-key="${tp.key}"
+          class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)] hover:opacity-90 cursor-pointer"
+        >
+          ${tp.labels[appState.lang] || tp.labels.en}
+        </button>
+      `).join("");
+
+      wrap.querySelectorAll("[data-topic-key]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-topic-key");
+          const label = btn.textContent.trim();
+          submitMentorQuestion(label, key);
+        });
+      });
+    }
+
+    function renderMentorChat() {
+      const box = document.getElementById("mentor-chat-log");
+      if (!box) return;
+
+      const entries = [
+        { role: "bot", text: tr("mentorWelcome") },
+        ...appState.mentorHistory.map((m) => ({
+          role: m.role,
+          text: m.role === "bot" ? getMentorAnswer(m.topicKey, appState.lang) : m.text
+        }))
+      ];
+
+      box.innerHTML = entries.map((msg) => `
+        <div class="flex ${msg.role === "user" ? "justify-end" : "justify-start"}">
+          <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${
+            msg.role === "user"
+              ? "btn-accent"
+              : "bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-main)]"
+          }">
+            ${msg.text}
+          </div>
+        </div>
+      `).join("");
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function submitMentorQuestion(text, explicitKey) {
+      const clean = (text || "").trim();
+      if (!clean) return;
+      const topicKey = explicitKey || detectMentorTopic(clean);
+      appState.mentorHistory.push({ role: "user", text: clean });
+      appState.mentorHistory.push({ role: "bot", topicKey });
+      if (appState.mentorHistory.length > 20) {
+        appState.mentorHistory = appState.mentorHistory.slice(-20);
+      }
+      saveAppState();
+      renderMentorChat();
+    }
+
+    /* ========================================================================
+       12. 2D CAD & 3D REALISTIC INTERIOR PLANNER (5.20m x 4.00m)
+       ======================================================================== */
+    const ROOM_WIDTH = 5.20;
+    const ROOM_DEPTH = 4.00;
+    const SNAP_GRID = 0.50;
+
+    let canvas = null;
+    let ctx = null;
+    let draggingItem = false;
+    let draggingCamera = false;
+    let pointerStart = { x: 0, y: 0 };
+    let itemGrabOffset = { x: 0, y: 0 };
+    let camStart = { yaw: 0, pitch: 0, panX: 0, panY: 0 };
+
+    function getCatalogSpec(type) {
+      return FURNITURE_12.find((f) => f.type === type) || FURNITURE_12[0];
+    }
+
+    function snapCoord(v) {
+      return appState.planner.snap ? Math.round(v / SNAP_GRID) * SNAP_GRID : Number(v.toFixed(2));
+    }
+
+    function clampInsideRoom(x, y, spec, rot) {
+      const rad = ((rot || 0) * Math.PI) / 180;
+      const hw = (spec.w * Math.abs(Math.cos(rad)) + spec.d * Math.abs(Math.sin(rad))) / 2;
+      const hd = (spec.w * Math.abs(Math.sin(rad)) + spec.d * Math.abs(Math.cos(rad))) / 2;
+      return {
+        x: Math.max(hw + 0.04, Math.min(ROOM_WIDTH - hw - 0.04, x)),
+        y: Math.max(hd + 0.04, Math.min(ROOM_DEPTH - hd - 0.04, y))
+      };
+    }
+
+    function renderFurnitureCatalog() {
+      const grid = document.getElementById("furniture-catalog-grid");
+      if (!grid) return;
+      grid.innerHTML = FURNITURE_12.map((item) => `
+        <button
+          type="button"
+          data-place-type="${item.type}"
+          class="p-2.5 rounded-xl bg-[var(--bg-surface-alt)] hover:border-[var(--accent)] border border-[var(--border-subtle)] text-left transition-colors cursor-pointer flex items-center gap-2"
+        >
+          <span class="w-3.5 h-3.5 rounded-xs shrink-0 border border-black/20" style="background:${item.color}"></span>
+          <span class="text-xs font-semibold truncate">${item.names[appState.lang] || item.names.en}</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll("[data-place-type]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const type = btn.getAttribute("data-place-type");
+          const spec = getCatalogSpec(type);
+          const uid = `f-${Date.now()}-${Math.floor(Math.random() * 999)}`;
+          const pos = clampInsideRoom(ROOM_WIDTH / 2, ROOM_DEPTH / 2, spec, 0);
+          appState.planner.items.push({ uid, type, x: pos.x, y: pos.y, rot: 0 });
+          appState.planner.selectedUid = uid;
+          saveAppState();
+          refreshSelectedReadout();
+          renderPlannerCanvas();
+          notify(`${tr("toastAdded")} ${spec.names[appState.lang] || spec.names.en}`);
+        });
+      });
+    }
+
+    function refreshSelectedReadout() {
+      const el = document.getElementById("ui-selected-readout");
+      if (!el) return;
+      const sel = appState.planner.items.find((it) => it.uid === appState.planner.selectedUid);
+      if (!sel) {
+        el.textContent = tr("noneSelected");
+        return;
+      }
+      const spec = getCatalogSpec(sel.type);
+      const name = spec.names[appState.lang] || spec.names.en;
+      el.textContent = `${name} · ${spec.w.toFixed(2)}×${spec.d.toFixed(2)}м (${sel.x.toFixed(1)}, ${sel.y.toFixed(1)})`;
+    }
+
+    function get2DMetrics() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const margin = Math.min(w, h) * 0.14;
+      const baseScale = Math.min((w - margin * 2) / ROOM_WIDTH, (h - margin * 2) / ROOM_DEPTH);
+      const scale = Math.max(24, baseScale * appState.planner.zoom);
+      const rw = ROOM_WIDTH * scale;
+      const rd = ROOM_DEPTH * scale;
+      const ox = (w - rw) / 2 + appState.planner.panX;
+      const oy = (h - rd) / 2 + appState.planner.panY;
+      return { scale, ox, oy, rw, rd };
+    }
+
+    function paintFloor2D(ox, oy, rw, rd, floorType) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(ox, oy, rw, rd);
+      ctx.clip();
+
+      if (floorType === "oak") {
+        ctx.fillStyle = "#d4a874";
+        ctx.fillRect(ox, oy, rw, rd);
+        ctx.strokeStyle = "rgba(110, 70, 30, 0.24)";
+        ctx.lineWidth = 1;
+        for (let y = oy; y < oy + rd; y += 14) {
+          ctx.beginPath();
+          ctx.moveTo(ox, y);
+          ctx.lineTo(ox + rw, y);
+          ctx.stroke();
+        }
+      } else if (floorType === "walnut") {
+        ctx.fillStyle = "#694328";
+        ctx.fillRect(ox, oy, rw, rd);
+        ctx.strokeStyle = "rgba(25, 14, 6, 0.35)";
+        ctx.lineWidth = 1;
+        for (let y = oy; y < oy + rd; y += 14) {
+          ctx.beginPath();
+          ctx.moveTo(ox, y);
+          ctx.lineTo(ox + rw, y);
+          ctx.stroke();
+        }
+      } else if (floorType === "marble") {
+        ctx.fillStyle = "#f1efea";
+        ctx.fillRect(ox, oy, rw, rd);
+        ctx.strokeStyle = "rgba(130, 138, 148, 0.28)";
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.moveTo(ox + (rw * i) / 5, oy);
+          ctx.bezierCurveTo(
+            ox + (rw * i) / 5 + 22,
+            oy + rd * 0.35,
+            ox + (rw * i) / 5 - 22,
+            oy + rd * 0.7,
+            ox + (rw * i) / 5 + 8,
+            oy + rd
+          );
+          ctx.stroke();
+        }
+      } else {
+        ctx.fillStyle = "#e7e1d6";
+        ctx.fillRect(ox, oy, rw, rd);
+        const speckles = ["#b86b35", "#2f6f5e", "#475569", "#d97706"];
+        for (let i = 0; i < 48; i++) {
+          const sx = ox + ((i * 79) % Math.max(20, Math.floor(rw)));
+          const sy = oy + ((i * 61) % Math.max(20, Math.floor(rd)));
+          ctx.fillStyle = speckles[i % speckles.length];
+          ctx.beginPath();
+          ctx.arc(sx, sy, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function draw2DCanvas(w, h) {
+      const { scale, ox, oy, rw, rd } = get2DMetrics();
+
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg-surface-alt").trim() || "#ede6dc";
+      ctx.fillRect(0, 0, w, h);
+
+      paintFloor2D(ox, oy, rw, rd, appState.planner.floor);
+
+      // 0.5m minor & 1.0m major CAD grid
+      for (let gx = 0; gx <= ROOM_WIDTH + 0.001; gx += 0.5) {
+        const isMajor = Math.abs(gx - Math.round(gx)) < 0.01;
+        ctx.strokeStyle = isMajor ? "rgba(15, 23, 42, 0.24)" : "rgba(15, 23, 42, 0.11)";
+        ctx.lineWidth = isMajor ? 1.2 : 0.8;
+        ctx.beginPath();
+        ctx.moveTo(ox + gx * scale, oy);
+        ctx.lineTo(ox + gx * scale, oy + rd);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy <= ROOM_DEPTH + 0.001; gy += 0.5) {
+        const isMajor = Math.abs(gy - Math.round(gy)) < 0.01;
+        ctx.strokeStyle = isMajor ? "rgba(15, 23, 42, 0.24)" : "rgba(15, 23, 42, 0.11)";
+        ctx.lineWidth = isMajor ? 1.2 : 0.8;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy + gy * scale);
+        ctx.lineTo(ox + rw, oy + gy * scale);
+        ctx.stroke();
+      }
+
+      // Window on top wall (x = 1.6m..3.4m) + sunlight beam
+      const winX = ox + 1.6 * scale;
+      const winW = 1.8 * scale;
+      const beamGrad = ctx.createLinearGradient(winX + winW / 2, oy, winX + winW / 2, oy + rd * 0.72);
+      beamGrad.addColorStop(0, "rgba(255, 241, 178, 0.48)");
+      beamGrad.addColorStop(1, "rgba(255, 241, 178, 0)");
+      ctx.fillStyle = beamGrad;
+      ctx.beginPath();
+      ctx.moveTo(winX, oy);
+      ctx.lineTo(winX + winW, oy);
+      ctx.lineTo(winX + winW + 0.65 * scale, oy + rd * 0.72);
+      ctx.lineTo(winX - 0.55 * scale, oy + rd * 0.72);
+      ctx.closePath();
+      ctx.fill();
+
+      // Perimeter Walls
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(ox, oy, rw, rd);
+
+      // Window Glazing Frame on Top Wall
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(winX, oy);
+      ctx.lineTo(winX + winW, oy);
+      ctx.stroke();
+
+      // Door on Left Wall (y = 2.65m..3.55m) with 90° Swing Arc
+      const doorY = oy + 2.65 * scale;
+      const doorR = 0.9 * scale;
+      ctx.save();
+      ctx.strokeStyle = "#b86b35";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(ox, doorY);
+      ctx.lineTo(ox + doorR, doorY);
+      ctx.stroke();
+
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = "rgba(184, 107, 53, 0.8)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(ox, doorY, doorR, 0, Math.PI / 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Architectural Dimension Callouts
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--text-main").trim() || "#1f1a16";
+      ctx.font = "bold 12px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("5.20 m", ox + rw / 2, oy - 12);
+
+      ctx.save();
+      ctx.translate(ox - 16, oy + rd / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText("4.00 m", 0, 0);
+      ctx.restore();
+
+      // Furniture Pieces
+      appState.planner.items.forEach((item) => {
+        const spec = getCatalogSpec(item.type);
+        const cx = ox + item.x * scale;
+        const cy = oy + item.y * scale;
+        const pw = spec.w * scale;
+        const pd = spec.d * scale;
+        const isSel = item.uid === appState.planner.selectedUid;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((item.rot * Math.PI) / 180);
+
+        ctx.fillStyle = spec.color;
+        ctx.strokeStyle = isSel ? "#ef4444" : "#0f172a";
+        ctx.lineWidth = isSel ? 2.5 : 1.3;
+        ctx.beginPath();
+        ctx.roundRect(-pw / 2, -pd / 2, pw, pd, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = spec.top;
+        ctx.fillRect(-pw * 0.36, -pd / 2 + 2, pw * 0.72, Math.min(6, pd * 0.18));
+
+        const label = spec.names[appState.lang] || spec.names.en;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 10px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = "rgba(0,0,0,0.7)";
+        ctx.shadowBlur = 3;
+        ctx.fillText(label, 0, 2);
+        ctx.restore();
+      });
+    }
+
+    function isoProject(wx, wy, wz, w, h, s3d) {
+      const cx = wx - ROOM_WIDTH / 2;
+      const cy = wy - ROOM_DEPTH / 2;
+      const cosY = Math.cos(appState.planner.yaw);
+      const sinY = Math.sin(appState.planner.yaw);
+      const rx = cx * cosY - cy * sinY;
+      const ry = cx * sinY + cy * cosY;
+
+      const cosP = Math.cos(appState.planner.pitch);
+      const sinP = Math.sin(appState.planner.pitch);
+      const py = ry * cosP - wz * sinP;
+      const pz = ry * sinP + wz * cosP;
+
+      return {
+        x: w / 2 + appState.planner.panX + rx * s3d,
+        y: h * 0.60 + appState.planner.panY - py * s3d - pz * s3d * 0.45
+      };
+    }
+
+    function draw3DPrism(cx, cy, wDim, dDim, z0, z1, rotDeg, topCol, leftCol, rightCol, strokeCol, w, h, s3d) {
+      const rad = ((rotDeg || 0) * Math.PI) / 180;
+      const cos = Math.cos(rad);
+      const sin = Math.sin(rad);
+      const hw = wDim / 2;
+      const hd = dDim / 2;
+
+      const pts = [
+        [-hw, -hd],
+        [hw, -hd],
+        [hw, hd],
+        [-hw, hd]
+      ].map(([lx, ly]) => ({
+        wx: cx + lx * cos - ly * sin,
+        wy: cy + lx * sin + ly * cos
+      }));
+
+      const b = pts.map((p) => isoProject(p.wx, p.wy, z0, w, h, s3d));
+      const t = pts.map((p) => isoProject(p.wx, p.wy, z1, w, h, s3d));
+
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 1.2;
+
+      // Left side
+      ctx.fillStyle = leftCol;
+      ctx.beginPath();
+      ctx.moveTo(b[0].x, b[0].y);
+      ctx.lineTo(b[3].x, b[3].y);
+      ctx.lineTo(t[3].x, t[3].y);
+      ctx.lineTo(t[0].x, t[0].y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Right side
+      ctx.fillStyle = rightCol;
+      ctx.beginPath();
+      ctx.moveTo(b[3].x, b[3].y);
+      ctx.lineTo(b[2].x, b[2].y);
+      ctx.lineTo(t[2].x, t[2].y);
+      ctx.lineTo(t[3].x, t[3].y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Top face
+      ctx.fillStyle = topCol;
+      ctx.beginPath();
+      ctx.moveTo(t[0].x, t[0].y);
+      ctx.lineTo(t[1].x, t[1].y);
+      ctx.lineTo(t[2].x, t[2].y);
+      ctx.lineTo(t[3].x, t[3].y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function draw3DCanvas(w, h) {
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg-surface-alt").trim() || "#1b172b";
+      ctx.fillRect(0, 0, w, h);
+
+      const s3d = Math.min(w, h) * 0.135 * appState.planner.zoom;
+
+      const floorPal = {
+        oak: "#d4a874",
+        walnut: "#694328",
+        marble: "#f1efea",
+        terrazzo: "#e7e1d6"
+      };
+      const wallPal = {
+        plaster: "#f3ede2",
+        sage: "#c9d8cd",
+        slate: "#b9c9d9",
+        terracotta: "#dfb49f"
+      };
+
+      // Floor slab
+      const p0 = isoProject(0, 0, 0, w, h, s3d);
+      const p1 = isoProject(ROOM_WIDTH, 0, 0, w, h, s3d);
+      const p2 = isoProject(ROOM_WIDTH, ROOM_DEPTH, 0, w, h, s3d);
+      const p3 = isoProject(0, ROOM_DEPTH, 0, w, h, s3d);
+
+      ctx.fillStyle = floorPal[appState.planner.floor] || "#d4a874";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.lineTo(p3.x, p3.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Back Wall (y = 0) + Baseboard
+      const wallH = 1.45;
+      const w0 = isoProject(0, 0, wallH, w, h, s3d);
+      const w1 = isoProject(ROOM_WIDTH, 0, wallH, w, h, s3d);
+      const wallHex = wallPal[appState.planner.wall] || "#f3ede2";
+
+      ctx.fillStyle = wallHex;
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+      ctx.lineTo(w1.x, w1.y);
+      ctx.lineTo(w0.x, w0.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Baseboard trim
+      const bb0 = isoProject(0, 0, 0.08, w, h, s3d);
+      const bb1 = isoProject(ROOM_WIDTH, 0, 0.08, w, h, s3d);
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+      ctx.lineTo(bb1.x, bb1.y);
+      ctx.lineTo(bb0.x, bb0.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Detailed Window Frame on Back Wall + Sunlit Beam Across Floor
+      const winB0 = isoProject(1.6, 0, 0.45, w, h, s3d);
+      const winB1 = isoProject(3.4, 0, 0.45, w, h, s3d);
+      const winT1 = isoProject(3.4, 0, 1.25, w, h, s3d);
+      const winT0 = isoProject(1.6, 0, 1.25, w, h, s3d);
+
+      ctx.fillStyle = "#bae6fd";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(winB0.x, winB0.y);
+      ctx.lineTo(winB1.x, winB1.y);
+      ctx.lineTo(winT1.x, winT1.y);
+      ctx.lineTo(winT0.x, winT0.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Sunlit beam on floor
+      const beamF0 = isoProject(1.4, 2.3, 0, w, h, s3d);
+      const beamF1 = isoProject(3.6, 2.3, 0, w, h, s3d);
+      ctx.save();
+      ctx.fillStyle = "rgba(255, 241, 168, 0.30)";
+      ctx.beginPath();
+      ctx.moveTo(winB0.x, winB0.y);
+      ctx.lineTo(winB1.x, winB1.y);
+      ctx.lineTo(beamF1.x, beamF1.y);
+      ctx.lineTo(beamF0.x, beamF0.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Painter's Sort & Multi-Part 3D Furniture + Soft Floor Shadow
+      const ordered = [...appState.planner.items].sort((a, b) => a.y - b.y);
+      ordered.forEach((item) => {
+        const spec = getCatalogSpec(item.type);
+        const isSel = item.uid === appState.planner.selectedUid;
+        const stroke = isSel ? "#ef4444" : "#1e293b";
+
+        // Soft floor shadow
+        const sh = isoProject(item.x + 0.08, item.y + 0.1, 0, w, h, s3d);
+        ctx.save();
+        ctx.fillStyle = "rgba(15, 23, 42, 0.18)";
+        ctx.beginPath();
+        ctx.ellipse(sh.x, sh.y, spec.w * s3d * 0.42, spec.d * s3d * 0.26, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Base volume
+        const baseH = Math.min(0.95, spec.h * 0.5);
+        draw3DPrism(
+          item.x,
+          item.y,
+          spec.w,
+          spec.d,
+          0,
+          baseH,
+          item.rot,
+          spec.top,
+          spec.color,
+          "#2c2825",
+          stroke,
+          w,
+          h,
+          s3d
+        );
+
+        // Multi-part upper detail (backrest / headboard / lamp shade)
+        if (item.type === "sofa" || item.type === "armchair" || item.type === "bed") {
+          draw3DPrism(
+            item.x,
+            item.y - spec.d * 0.32,
+            spec.w * 0.96,
+            spec.d * 0.24,
+            baseH,
+            baseH + 0.28,
+            item.rot,
+            spec.top,
+            spec.color,
+            "#24201d",
+            stroke,
+            w,
+            h,
+            s3d
+          );
+        } else if (item.type === "floor_lamp") {
+          draw3DPrism(
+            item.x,
+            item.y,
+            0.38,
+            0.38,
+            baseH,
+            baseH + 0.26,
+            item.rot,
+            "#fff7cc",
+            "#fde047",
+            "#eab308",
+            stroke,
+            w,
+            h,
+            s3d
+          );
+        }
+      });
+    }
+
+    function renderPlannerCanvas() {
+      if (!canvas || !ctx) return;
+      if (canvas.width === 0 || canvas.height === 0) return;
+      if (appState.planner.mode === "3d") {
+        draw3DCanvas(canvas.width, canvas.height);
+      } else {
+        draw2DCanvas(canvas.width, canvas.height);
+      }
+    }
+
+    function resizePlannerCanvas() {
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const nw = Math.max(280, Math.floor(rect.width));
+      const nh = Math.max(300, Math.floor(rect.height));
+      if (canvas.width !== nw || canvas.height !== nh) {
+        canvas.width = nw;
+        canvas.height = nh;
+      }
+      renderPlannerCanvas();
+    }
+
+    function hitTest2D(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const sx = (clientX - rect.left) * (canvas.width / rect.width);
+      const sy = (clientY - rect.top) * (canvas.height / rect.height);
+      const { scale, ox, oy } = get2DMetrics();
+      const rx = (sx - ox) / scale;
+      const ry = (sy - oy) / scale;
+
+      for (let i = appState.planner.items.length - 1; i >= 0; i--) {
+        const it = appState.planner.items[i];
+        const spec = getCatalogSpec(it.type);
+        const rad = ((-it.rot || 0) * Math.PI) / 180;
+        const dx = rx - it.x;
+        const dy = ry - it.y;
+        const lx = dx * Math.cos(rad) - dy * Math.sin(rad);
+        const ly = dx * Math.sin(rad) + dy * Math.cos(rad);
+        if (Math.abs(lx) <= spec.w / 2 && Math.abs(ly) <= spec.d / 2) {
+          return { item: it, rx, ry };
+        }
+      }
+      return { item: null, rx, ry };
+    }
+
+    function setupPlanner() {
+      canvas = document.getElementById("planner-canvas");
+      ctx = canvas.getContext("2d");
+
+      const onDown = (cx, cy) => {
+        pointerStart = { x: cx, y: cy };
+        if (appState.planner.mode === "2d") {
+          const hit = hitTest2D(cx, cy);
+          if (hit.item) {
+            appState.planner.selectedUid = hit.item.uid;
+            draggingItem = true;
+            itemGrabOffset = { x: hit.rx - hit.item.x, y: hit.ry - hit.item.y };
+            refreshSelectedReadout();
+            renderPlannerCanvas();
+            return;
+          }
+        }
+        draggingCamera = true;
+        camStart = {
+          yaw: appState.planner.yaw,
+          pitch: appState.planner.pitch,
+          panX: appState.planner.panX,
+          panY: appState.planner.panY
+        };
+      };
+
+      const onMove = (cx, cy) => {
+        if (draggingItem && appState.planner.mode === "2d") {
+          const sel = appState.planner.items.find((it) => it.uid === appState.planner.selectedUid);
+          if (!sel) return;
+          const spec = getCatalogSpec(sel.type);
+          const { rx, ry } = hitTest2D(cx, cy);
+          const snappedX = snapCoord(rx - itemGrabOffset.x);
+          const snappedY = snapCoord(ry - itemGrabOffset.y);
+          const clamped = clampInsideRoom(snappedX, snappedY, spec, sel.rot);
+          sel.x = clamped.x;
+          sel.y = clamped.y;
+          refreshSelectedReadout();
+          renderPlannerCanvas();
+          return;
+        }
+        if (draggingCamera) {
+          const dx = cx - pointerStart.x;
+          const dy = cy - pointerStart.y;
+          if (appState.planner.mode === "3d") {
+            appState.planner.yaw = camStart.yaw + dx * 0.008;
+            appState.planner.pitch = Math.max(0.2, Math.min(1.25, camStart.pitch + dy * 0.006));
+          } else {
+            appState.planner.panX = camStart.panX + dx;
+            appState.planner.panY = camStart.panY + dy;
+          }
+          renderPlannerCanvas();
+        }
+      };
+
+      const onUp = () => {
+        if (draggingItem || draggingCamera) saveAppState();
+        draggingItem = false;
+        draggingCamera = false;
+      };
+
+      canvas.addEventListener("mousedown", (e) => onDown(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", onUp);
+
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      canvas.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 1 && (draggingItem || draggingCamera)) {
+          e.preventDefault();
+          onMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      canvas.addEventListener("touchend", onUp);
+
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const mul = e.deltaY < 0 ? 1.1 : 0.9;
+        appState.planner.zoom = Math.max(0.5, Math.min(2.4, Number((appState.planner.zoom * mul).toFixed(2))));
+        renderPlannerCanvas();
+        saveAppState();
+      }, { passive: false });
+
+      document.getElementById("btn-mode-2d").addEventListener("click", () => {
+        appState.planner.mode = "2d";
+        document.getElementById("btn-mode-2d").className = "px-3.5 py-2 text-xs font-semibold btn-accent cursor-pointer";
+        document.getElementById("btn-mode-3d").className = "px-3.5 py-2 text-xs font-semibold btn-ghost cursor-pointer";
+        renderPlannerCanvas();
+        saveAppState();
+      });
+
+      document.getElementById("btn-mode-3d").addEventListener("click", () => {
+        appState.planner.mode = "3d";
+        document.getElementById("btn-mode-3d").className = "px-3.5 py-2 text-xs font-semibold btn-accent cursor-pointer";
+        document.getElementById("btn-mode-2d").className = "px-3.5 py-2 text-xs font-semibold btn-ghost cursor-pointer";
+        renderPlannerCanvas();
+        saveAppState();
+      });
+
+      document.getElementById("btn-snap-toggle").addEventListener("click", () => {
+        appState.planner.snap = !appState.planner.snap;
+        document.getElementById("btn-snap-toggle").textContent = appState.planner.snap ? tr("snapOn") : tr("snapOff");
+        saveAppState();
+      });
+
+      document.getElementById("btn-zoom-in").addEventListener("click", () => {
+        appState.planner.zoom = Math.min(2.4, Number((appState.planner.zoom + 0.15).toFixed(2)));
+        renderPlannerCanvas();
+        saveAppState();
+      });
+
+      document.getElementById("btn-zoom-out").addEventListener("click", () => {
+        appState.planner.zoom = Math.max(0.5, Number((appState.planner.zoom - 0.15).toFixed(2)));
+        renderPlannerCanvas();
+        saveAppState();
+      });
+
+      document.getElementById("btn-zoom-reset").addEventListener("click", () => {
+        appState.planner.zoom = 1.0;
+        appState.planner.panX = 0;
+        appState.planner.panY = 0;
+        renderPlannerCanvas();
+        saveAppState();
+      });
+
+      document.getElementById("btn-rotate-45").addEventListener("click", () => {
+        const sel = appState.planner.items.find((it) => it.uid === appState.planner.selectedUid);
+        if (!sel) return;
+        sel.rot = (sel.rot + 45) % 360;
+        const spec = getCatalogSpec(sel.type);
+        const clamped = clampInsideRoom(sel.x, sel.y, spec, sel.rot);
+        sel.x = clamped.x;
+        sel.y = clamped.y;
+        saveAppState();
+        refreshSelectedReadout();
+        renderPlannerCanvas();
+        notify(tr("toastRotated"));
+      });
+
+      document.getElementById("btn-duplicate").addEventListener("click", () => {
+        const sel = appState.planner.items.find((it) => it.uid === appState.planner.selectedUid);
+        if (!sel) return;
+        const spec = getCatalogSpec(sel.type);
+        const uid = `f-${Date.now()}-${Math.floor(Math.random() * 999)}`;
+        const clamped = clampInsideRoom(sel.x + 0.5, sel.y + 0.5, spec, sel.rot);
+        appState.planner.items.push({ uid, type: sel.type, x: clamped.x, y: clamped.y, rot: sel.rot });
+        appState.planner.selectedUid = uid;
+        saveAppState();
+        refreshSelectedReadout();
+        renderPlannerCanvas();
+        notify(tr("toastDuplicated"));
+      });
+
+      document.getElementById("btn-delete").addEventListener("click", () => {
+        if (!appState.planner.selectedUid) return;
+        appState.planner.items = appState.planner.items.filter((it) => it.uid !== appState.planner.selectedUid);
+        appState.planner.selectedUid = appState.planner.items[0]?.uid || null;
+        saveAppState();
+        refreshSelectedReadout();
+        renderPlannerCanvas();
+        notify(tr("toastDeleted"));
+      });
+
+      document.getElementById("btn-clear-room").addEventListener("click", () => {
+        appState.planner.items = [];
+        appState.planner.selectedUid = null;
+        saveAppState();
+        refreshSelectedReadout();
+        renderPlannerCanvas();
+        notify(tr("toastCleared"));
+      });
+
+      document.getElementById("btn-export-png").addEventListener("click", () => {
+        try {
+          renderPlannerCanvas();
+          const a = document.createElement("a");
+          a.download = `designpath-plan-${appState.planner.mode}.png`;
+          a.href = canvas.toDataURL("image/png");
+          a.click();
+          notify(tr("toastPng"));
+        } catch (e) {
+          console.warn("Export failed:", e);
+        }
+      });
+
+      document.querySelectorAll(".floor-mat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mat = btn.getAttribute("data-floor");
+          appState.planner.floor = mat;
+          document.querySelectorAll(".floor-mat-btn").forEach((b) => {
+            b.className = b.getAttribute("data-floor") === mat
+              ? "floor-mat-btn px-2 py-1.5 text-xs font-semibold btn-accent cursor-pointer"
+              : "floor-mat-btn px-2 py-1.5 text-xs font-semibold btn-ghost cursor-pointer";
+          });
+          renderPlannerCanvas();
+          saveAppState();
+        });
+      });
+
+      document.querySelectorAll(".wall-col-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const wall = btn.getAttribute("data-wall");
+          appState.planner.wall = wall;
+          document.querySelectorAll(".wall-col-btn").forEach((b) => {
+            b.className = b.getAttribute("data-wall") === wall
+              ? "wall-col-btn px-2 py-1.5 text-xs font-semibold btn-accent cursor-pointer flex items-center justify-center gap-1.5"
+              : "wall-col-btn px-2 py-1.5 text-xs font-semibold btn-ghost cursor-pointer flex items-center justify-center gap-1.5";
+          });
+          renderPlannerCanvas();
+          saveAppState();
+        });
+      });
+    }
+
+    /* ========================================================================
+       13. EVENT WIRING & BOOTSTRAP
+       ======================================================================== */
+    function initEvents() {
+      document.getElementById("lang-selector").addEventListener("change", (e) => {
+        setLanguage(e.target.value);
+      });
+
+      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      document.getElementById("curr-search-input").addEventListener("input", (e) => {
+        appState.searchQuery = e.target.value;
+        renderCurriculum();
+        saveAppState();
+      });
+
+      document.getElementById("curr-module-select").addEventListener("change", (e) => {
+        appState.moduleFilter = e.target.value;
+        renderCurriculum();
+        saveAppState();
+      });
+
+      document.getElementById("curr-status-filter-btn").addEventListener("click", () => {
+        appState.onlyUncompleted = !appState.onlyUncompleted;
+        document.getElementById("curr-status-filter-btn").textContent = appState.onlyUncompleted
+          ? tr("filterAll")
+          : tr("filterUncompleted");
+        renderCurriculum();
+        saveAppState();
+      });
+
+      document.getElementById("modal-btn-close").addEventListener("click", closeLessonModal);
+      document.getElementById("lesson-detail-modal").addEventListener("click", (e) => {
+        if (e.target.id === "lesson-detail-modal") closeLessonModal();
+      });
+
+      document.getElementById("modal-btn-toggle-done").addEventListener("click", () => {
+        if (currentModalDay !== null) toggleDayCompletion(currentModalDay);
+      });
+
+      document.getElementById("modal-btn-prev").addEventListener("click", () => {
+        if (currentModalDay !== null && currentModalDay > 1) openLessonModal(currentModalDay - 1);
+      });
+
+      document.getElementById("modal-btn-next").addEventListener("click", () => {
+        if (currentModalDay !== null && currentModalDay < 60) openLessonModal(currentModalDay + 1);
+      });
+
+      document.getElementById("pomo-btn-start").addEventListener("click", startPomodoroTimer);
+      document.getElementById("pomo-btn-pause").addEventListener("click", pausePomodoroTimer);
+      document.getElementById("pomo-btn-reset").addEventListener("click", resetPomodoroTimer);
+
+      const notesEl = document.getElementById("notes-scratchpad");
+      notesEl.value = appState.notes || "";
+      document.getElementById("notes-char-count").textContent = String(notesEl.value.length);
+
+      notesEl.addEventListener("input", () => {
+        appState.notes = notesEl.value;
+        document.getElementById("notes-char-count").textContent = String(notesEl.value.length);
+        saveAppState();
+      });
+
+      document.getElementById("notes-btn-clear").addEventListener("click", () => {
+        appState.notes = "";
+        notesEl.value = "";
+        document.getElementById("notes-char-count").textContent = "0";
+        saveAppState();
+      });
+
+      document.getElementById("mentor-chat-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("mentor-chat-input");
+        submitMentorQuestion(inp.value);
+        inp.value = "";
+      });
+
+      window.addEventListener("resize", () => {
+        if (appState.activeTab === "planner") resizePlannerCanvas();
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setTheme(appState.theme);
+      setupPlanner();
+      initEvents();
+      setLanguage(appState.lang);
+      updatePomodoroDisplay();
+      switchTab(appState.activeTab);
+      resizePlannerCanvas();
+    });
+  </script>
+</body>
+</html>
+```
